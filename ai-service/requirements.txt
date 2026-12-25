@@ -23,7 +23,7 @@ sentence-transformers>=3.0
 # 本地模型：BAAI/bge-m3(1024d) + bge-reranker-v2-m3（HF 缓存 D:/huggingface_cache，离线）
 
 # —— RAG：多格式摄取（fitz/pdfplumber/docx/openpyxl/pptx）——
-PyMuPDF>=1.24
+PyMuPDF>=2.3
 pdfplumber>=0.11
 python-docx>=1.1
 openpyxl>=3.1
