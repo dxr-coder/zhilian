@@ -1,0 +1,65 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: jinxiaocun-backend
+  datasource:
+    # 生产演示：本机 MySQL 8（库 jxc）；host/db/账号均可环境变量覆盖（Docker 用）
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:jxc}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+      pool-name: jxc-hikari
+  # A4：版本化迁移替代启动执行 schema.sql（V1=schema V2=corpus V3=审计链 V4=期间锁）
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      connect-timeout: 500ms
+      timeout: 1s
+
+logging:
+  level:
+    root: INFO
+    com.jxc: INFO
+
+# MyBatis XML 映射（持久层 JdbcTemplate→MyBatis 迁移）
+mybatis:
+  mapper-locations: classpath*:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+jxc:
+  ai-base-url: ${AI_BASE_URL:http://localhost:8000}
+  # A2：密钥全部环境变量注入（默认值仅供本地演示；生产必须换，轮换流程见 RELEASE.md）
+  jwt-secret: ${JWT_SECRET:jxc-dev-secret-change-me-32b}
+  jwt-ttl-seconds: ${JWT_TTL_SECONDS:86400}
+  # AI 服务 S2S 读接口令牌（Agent 工具回读 Java；非用户 JWT）
+  service-token: ${JXC_SERVICE_TOKEN:jxc-s2s-ai-read-2026}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: jinxiaocun-backend
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

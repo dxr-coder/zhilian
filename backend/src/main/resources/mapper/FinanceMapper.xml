@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 财务域：应收 · 应付 · 授信催收 · 返利 -->
+<mapper namespace="com.jxc.mapper.FinanceMapper">
+
+    <select id="countReceivable" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM receivable WHERE sale_order_no=#{saleOrderNo}
+    </select>
+
+    <select id="selectCredit" resultType="java.util.HashMap">
+        SELECT credit_limit, payment_days FROM customer_credit
+        WHERE customer=#{customer} AND enabled=1
+    </select>
+
+    <select id="selectUsedAmt" resultType="java.util.HashMap">
+        SELECT COALESCE(SUM(total_amt - paid_amt),0) AS used FROM receivable
+        WHERE customer=#{customer} AND status &lt;&gt; 'PAID'
+    </select>
+
+    <insert id="insertReceivable">
+        INSERT INTO receivable(sale_order_no, customer, total_amt, paid_amt, status, due_date)
+        VALUES (#{saleOrderNo}, #{customer}, #{totalAmt}, 0, 'OPEN',
+        DATE_ADD(CURDATE(), INTERVAL #{paymentDays} DAY))
+    </insert>
+
+    <select id="selectReceivableByNo" resultType="java.util.HashMap">
+        SELECT id, total_amt, paid_amt, status FROM receivable
+        WHERE sale_order_no=#{saleOrderNo}
+    </select>
+
+    <update id="updateReceivable">
+        UPDATE receivable SET paid_amt=#{paidAmt}, status=#{status}, updated_at=CURRENT_TIMESTAMP
+        WHERE id=#{id}
+    </update>
+
+    <insert id="insertPayment">
+        INSERT INTO payment(receivable_id, amount, method, actor)
+        VALUES (#{receivableId}, #{amount}, #{method}, #{actor})
+    </insert>
+
+    <select id="selectReceivableList" resultType="java.util.HashMap">
+        SELECT r.sale_order_no, r.customer, r.total_amt, r.paid_amt, r.status,
+        r.due_date, r.updated_at
+        FROM receivable r
+        <if test="storeId != null">
+            JOIN sale_order s ON s.order_no = r.sale_order_no AND s.store_id = #{storeId}
+        </if>
+        ORDER BY r.id DESC LIMIT 50
+    </select>
+
+    <select id="selectSummary" resultType="java.util.HashMap">
+        SELECT COALESCE(SUM(total_amt),0) AS total_receivable,
+        COALESCE(SUM(paid_amt),0) AS total_paid,
+        COUNT(*) AS cnt FROM receivable
+    </select>
+
+    <select id="selectPayableList" resultType="java.util.HashMap">
+        SELECT id, purchase_order_no, supplier, total_amt, paid_amt, status, due_date, updated_at
+        FROM payable
+        <if test="status != null and status != ''">
+            WHERE status=#{status}
+        </if>
+        ORDER BY due_date, id
+    </select>
+
+    <select id="selectPayPlan" resultType="java.util.HashMap">
+        SELECT purchase_order_no, supplier, total_amt, paid_amt, status, due_date,
+        DATEDIFF(due_date, CURDATE()) AS days_to_due,
+        (total_amt - paid_amt) AS left_amt
+        FROM payable WHERE status &lt;&gt; 'PAID'
+          AND due_date &lt;= DATE_ADD(CURDATE(), INTERVAL #{days} DAY)
+        ORDER BY due_date
+    </select>
+
+    <select id="selectPayableById" resultType="java.util.HashMap">
+        SELECT purchase_order_no, total_amt, paid_amt, status FROM payable WHERE id=#{id}
+    </select>
+
+    <update id="updatePayable">
+        UPDATE payable SET paid_amt=#{paidAmt}, status=#{status}, updated_at=CURRENT_TIMESTAMP
+        WHERE id=#{id}
+    </update>
+
+    <insert id="insertPayablePayment">
+        INSERT INTO payable_payment(payable_id, amount, method, actor)
+        VALUES (#{payableId}, #{amount}, #{method}, #{actor})
+    </insert>
+
+    <select id="selectRebateList" resultType="java.util.HashMap">
+        SELECT id, supplier, period, expected_amt, received_amt, status, note
+        FROM rebate_record ORDER BY id DESC
+    </select>
+
+    <select id="selectCreditList" resultType="java.util.HashMap">
+        SELECT c.id, c.customer, c.credit_limit, c.payment_days, c.enabled,
+        COALESCE((SELECT SUM(r.total_amt - r.paid_amt) FROM receivable r
+                  WHERE r.customer=c.customer AND r.status &lt;&gt; 'PAID'), 0) AS used_amt,
+        c.credit_limit - COALESCE((SELECT SUM(r.total_amt - r.paid_amt) FROM receivable r
+                  WHERE r.customer=c.customer AND r.status &lt;&gt; 'PAID'), 0) AS available
+        FROM customer_credit c WHERE c.enabled=1 ORDER BY c.id
+    </select>
+
+    <select id="countCredit" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM customer_credit WHERE customer=#{customer}
+    </select>
+
+    <update id="updateCredit">
+        UPDATE customer_credit SET credit_limit=#{limit}, payment_days=#{days},
+        updated_at=CURRENT_TIMESTAMP WHERE customer=#{customer}
+    </update>
+
+    <insert id="insertCredit">
+        INSERT INTO customer_credit(customer, credit_limit, payment_days)
+        VALUES (#{customer}, #{limit}, #{days})
+    </insert>
+
+    <select id="selectOverdue" resultType="java.util.HashMap">
+        SELECT sale_order_no, customer, total_amt, paid_amt, status, due_date,
+        DATEDIFF(CURDATE(), due_date) AS days_overdue,
+        (total_amt - paid_amt) AS left_amt
+        FROM receivable
+        WHERE status &lt;&gt; 'PAID' AND due_date IS NOT NULL AND due_date &lt; CURDATE()
+        ORDER BY due_date
+    </select>
+</mapper>

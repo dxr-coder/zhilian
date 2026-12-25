@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 序列号 + 配送：SN 出入库追踪 · 配送状态机 -->
+<mapper namespace="com.jxc.mapper.SerialDeliveryMapper">
+
+    <insert id="insertSerial">
+        INSERT INTO stock_serial(serial_no, product_id, warehouse, status, ref_type, ref_id)
+        VALUES (#{serialNo}, #{productId}, #{warehouse}, 'IN_STOCK', #{refType}, #{refId})
+    </insert>
+
+    <select id="selectInStock" resultType="java.util.HashMap">
+        SELECT id, serial_no FROM stock_serial
+        WHERE product_id=#{productId} AND warehouse=#{warehouse} AND status='IN_STOCK'
+        ORDER BY id LIMIT #{n}
+    </select>
+
+    <update id="markSold">
+        UPDATE stock_serial SET status='SOLD', ref_type='SALE', ref_id=#{refId},
+        updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectSoldByRef" resultType="java.util.HashMap">
+        SELECT id FROM stock_serial WHERE ref_id=#{refId} AND status='SOLD'
+    </select>
+
+    <update id="markReturned">
+        UPDATE stock_serial SET status='IN_STOCK', ref_type='RETURN',
+        updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectTrace" resultType="java.util.HashMap">
+        SELECT s.serial_no, s.status, s.warehouse, s.ref_type, s.ref_id, p.name AS product_name
+        FROM stock_serial s JOIN product p ON p.id=s.product_id WHERE s.serial_no=#{serialNo}
+    </select>
+
+    <select id="selectByProduct" resultType="java.util.HashMap">
+        SELECT serial_no, status, warehouse, ref_id FROM stock_serial
+        WHERE product_id=#{productId} ORDER BY id DESC LIMIT #{limit}
+    </select>
+
+    <select id="selectDeliveryList" resultType="java.util.HashMap">
+        SELECT delivery_no, sale_order_no, carrier, status, shipped_at, signed_at
+        FROM delivery
+        <if test="kw != null and kw != ''">
+            WHERE delivery_no LIKE #{kw} OR sale_order_no LIKE #{kw} OR carrier LIKE #{kw}
+        </if>
+        ORDER BY id DESC LIMIT 50
+    </select>
+
+    <select id="selectStatusByNo" resultType="java.util.HashMap">
+        SELECT id, status FROM delivery WHERE delivery_no=#{no}
+    </select>
+
+    <update id="updateDeliveryStatus">
+        UPDATE delivery SET status=#{status} WHERE delivery_no=#{no}
+    </update>
+
+    <update id="signDelivery">
+        UPDATE delivery SET status='SIGNED', signed_at=CURRENT_TIMESTAMP WHERE delivery_no=#{no}
+    </update>
+
+    <select id="searchDelivery" resultType="java.util.HashMap">
+        SELECT delivery_no, sale_order_no, carrier, status, shipped_at, signed_at
+        FROM delivery WHERE delivery_no LIKE #{like} OR sale_order_no LIKE #{like}
+        ORDER BY id DESC LIMIT 10
+    </select>
+</mapper>

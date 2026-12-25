@@ -1,0 +1,12 @@
+# 功能：测试 profile——独立库 jxc_test，禁止污染演示库 jxc
+# 数据流向：mvn test + @ActiveProfiles("test") → schema.sql 灌 jxc_test
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/jxc_test?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
+    hikari:
+      pool-name: jxc-test-hikari
+      maximum-pool-size: 5

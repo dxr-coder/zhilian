@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 营销域：热度榜（ZSet 降级 SQL）· 秒杀 · 促销（后续批次补充） -->
+<mapper namespace="com.jxc.mapper.MarketingMapper">
+
+    <select id="selectProductBrief" resultType="java.util.HashMap">
+        SELECT id, sku, name FROM product WHERE id=#{id}
+    </select>
+
+    <select id="hotFallbackTop" resultType="java.util.HashMap">
+        SELECT p.id AS product_id, p.sku, p.name, COALESCE(SUM(f.qty),0) AS hot_score
+        FROM product p JOIN stock_flow f ON f.product_id = p.id
+        WHERE f.direction='OUT' AND f.created_at &gt;= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        GROUP BY p.id, p.sku, p.name ORDER BY hot_score DESC LIMIT #{n}
+    </select>
+
+    <select id="selectSeckillList" resultType="java.util.HashMap">
+        SELECT id, product_id, title, orig_price, seckill_price, stock,
+        start_at, end_at, status FROM seckill_activity ORDER BY id DESC LIMIT 20
+    </select>
+
+    <select id="selectSeckillById" resultType="java.util.HashMap">
+        SELECT id, product_id, seckill_price, stock, start_at, end_at, status
+        FROM seckill_activity WHERE id=#{id}
+    </select>
+
+    <select id="countSeckillOrder" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM seckill_order WHERE order_no=#{orderNo}
+    </select>
+
+    <insert id="insertSeckillOrder">
+        INSERT INTO seckill_order(order_no, activity_id, product_id, qty, unit_price, buyer, status)
+        VALUES (#{orderNo}, #{activityId}, #{productId}, #{qty}, #{unitPrice}, #{buyer}, 'CREATED')
+    </insert>
+
+    <update id="markSeckillFailed">
+        UPDATE seckill_order SET status='FAILED' WHERE order_no=#{orderNo}
+    </update>
+
+    <select id="selectSeckillProduct" resultType="java.util.HashMap">
+        SELECT product_id, seckill_price FROM seckill_activity WHERE id=#{id}
+    </select>
+
+    <select id="selectProductForSeckill" resultType="java.util.HashMap">
+        SELECT name, unit_price FROM product WHERE id=#{id}
+    </select>
+
+    <insert id="insertSeckillActivity">
+        INSERT INTO seckill_activity(product_id, title, orig_price, seckill_price,
+        stock, start_at, end_at, status)
+        VALUES (#{productId}, #{title}, #{origPrice}, #{seckillPrice},
+        #{stock}, #{startAt}, #{endAt}, 'ACTIVE')
+    </insert>
+
+    <select id="selectMaxSeckillId" resultType="java.lang.Long">
+        SELECT MAX(id) FROM seckill_activity
+    </select>
+
+    <select id="selectProductBySku" resultType="java.util.HashMap">
+        SELECT id, sku, name, unit_price FROM product WHERE sku=#{sku} AND enabled=1
+    </select>
+
+    <select id="selectPriceRules" resultType="java.util.HashMap">
+        SELECT price, min_qty FROM price_rule
+        WHERE product_id=#{productId} AND customer_level=#{level}
+          AND enabled=1 AND min_qty&lt;=#{qty}
+        ORDER BY min_qty DESC
+    </select>
+
+    <select id="selectPromosWithGift" resultType="java.util.HashMap">
+        SELECT p.name, p.promo_type, p.threshold_amt, p.off_amt, p.gift_note,
+        p.gift_product_id, p.gift_qty, g.sku AS gift_sku, g.name AS gift_name
+        FROM promo p LEFT JOIN product g ON g.id=p.gift_product_id
+        WHERE p.status='ACTIVE'
+        AND (p.start_at IS NULL OR p.start_at&lt;=CURDATE())
+        AND (p.end_at IS NULL OR p.end_at&gt;=CURDATE())
+    </select>
+
+    <select id="selectPromoList" resultType="java.util.HashMap">
+        SELECT id, name, promo_type, threshold_amt, off_amt, gift_note,
+        start_at, end_at, status FROM promo ORDER BY id DESC
+    </select>
+
+    <select id="selectPriceRuleList" resultType="java.util.HashMap">
+        SELECT r.id, p.sku, r.customer_level, r.price, r.min_qty, r.enabled
+        FROM price_rule r JOIN product p ON p.id=r.product_id
+        WHERE p.sku LIKE #{skuLike} ORDER BY p.sku, r.customer_level, r.min_qty
+    </select>
+</mapper>

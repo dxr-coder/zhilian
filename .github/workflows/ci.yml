@@ -1,0 +1,90 @@
+# 功能：CI 三车道——Java 40 测试（MySQL8 服务容器）/ Python 76 测试（LLM 全 fake 注入，无需 secrets）/ 前端 tsc+build
+# 触发：push / PR。前提：本目录作为仓库根（jinxiaocun 独立建仓后生效）。
+# 数据流向：checkout → 装环境 → mvn test / pytest / npm run build
+# 排除：gold_regression、e2e_smoke（需真实 LLM 密钥与在线服务，按约定不进 CI）。
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend:
+    name: Java tests (40)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: "123456"
+          MYSQL_DATABASE: jxc_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h127.0.0.1 -uroot -p123456"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+          --character-set-server=utf8mb4
+          --collation-server=utf8mb4_unicode_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: mvn test
+        working-directory: backend
+        env:
+          MYSQL_USER: root
+          MYSQL_PASSWORD: "123456"
+        run: mvn -B -ntp test
+
+  ai-service:
+    name: Python tests (76)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache HuggingFace bge model
+        uses: actions/cache@v4
+        with:
+          path: ~/huggingface_cache
+          key: hf-bge-m3-reranker-v2-m3
+      - name: Install deps (torch CPU 轮子，避免拉 2GB CUDA)
+        run: |
+          python -m pip install -U pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r ai-service/requirements.txt pytest "pymilvus[milvus_lite]" jieba ruff
+      - name: ruff lint（C3 强制）
+        working-directory: ai-service
+        run: ruff check app tests scripts
+      - name: pytest
+        working-directory: ai-service
+        env:
+          HF_HOME: ~/huggingface_cache
+        run: python -m pytest tests/ -q
+
+  frontend:
+    name: Frontend tsc + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: eslint + prettier（C3 强制）
+        working-directory: frontend
+        run: |
+          npm run lint
+          npm run format:check
+      - run: npm run build
+        working-directory: frontend

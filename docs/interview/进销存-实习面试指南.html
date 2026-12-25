@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>进销存智能中台实习面试指南</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">进销存智能中台实习面试指南</h1>
+</header>
+<h1
+id="进销存智能中台jinxiaocun实习面试完整指南--小白友好版">进销存智能中台（JinxiaoCun）实习面试完整指南
+· 小白友好版</h1>
+<blockquote>
+<p><strong>当前主背文档</strong>（替代 LedgerLens
+计划）。数字只写本机真跑过的；<strong>评测章节暂空，出结果后再填</strong>。
+术语：<strong>中文优先，英文放括号</strong>。配套短稿：docs/INTERVIEW_30S.md
+进度：docs/interview/背诵进度.md ·
+<strong>7天计划已就绪（见下）</strong> · 下午全书从 D9 接</p>
+</blockquote>
+<hr />
+<h2 id="小白背诵总纲只背这-10-句能撑开场-2-分钟">小白背诵总纲（只背这 10
+句，能撑开场 2 分钟）</h2>
+<blockquote>
+<p>先背这里，再进各章。每天开口念三遍。</p>
+</blockquote>
+<ol type="1">
+<li><strong>项目是什么：</strong> 小家电仓库的进销存系统，上面加了一层
+AI。</li>
+<li><strong>两句话分工：</strong> 算库存、走审批——Java
+管；听人话、查制度——Python 管。</li>
+<li><strong>铁律：</strong> AI
+不扣库存、不改权限、不动钱，只读只答。</li>
+<li><strong>采购怎么走：</strong> 草稿 → 已下单 → 部分入库 →
+已入库。</li>
+<li><strong>销售怎么走：</strong> 草稿 → 已审批 → 已出库 →
+已完成（可退货）。</li>
+<li><strong>防超卖：</strong>
+改库存带「版本号」，版本对不上就不改（乐观锁）。</li>
+<li><strong>大额要点头：</strong> 采购超过 5000
+元必须管理员审批（可配置）。</li>
+<li><strong>问数两层：</strong> 认识的问题走固定模板；不认识的让模型写
+SQL，再过沙箱。</li>
+<li><strong>问制度：</strong>
+先搜文档再回答；问数字：先规则再开放。</li>
+<li><strong>质量：</strong> 单测隔离演示库；演示数据只到
+2026-12-01，问明天会明说查不了。</li>
+</ol>
+<p><strong>每天口令（30 秒）：</strong><br />
+「仓和钱走 Java，理解走
+AI；状态机白名单，库存带版本；问数规则+沙箱，制度先检索；超卖零，演示到
+12 月 1 日。」</p>
+<hr />
+<h2 id="怎么用这份文档7-天--由局部到宏观">怎么用这份文档（7 天 ·
+由局部到宏观）</h2>
+<p><strong>原则：</strong> 先背<strong>词和句子</strong>（局部）→
+再背<strong>单个机制</strong>（状态机/锁）→ 再串<strong>链路</strong> →
+再学 <strong>AI</strong> → 最后拼成<strong>完整故事</strong>去做模拟和
+Demo。</p>
+<p><strong>每天固定三段：</strong></p>
+<pre><code>上午  打开本 PDF，只读当天「本册」列的章节
+下午  全书（接 D8 后的编号，不重排）
+晚上  合书检测（新内容 + 抽旧）→ 错题记第9章</code></pre>
+<p><strong>铁律：</strong> 一次只主攻一个文件 · 背完才检测 ·
+不报未测评测数 · 知流只维护不占白天。</p>
+<p><strong>进度起点（已核实）：</strong> 知流 D1–D6 完 · LL 取消 ·
+全书到 <strong>D8</strong> · 本册 <strong>未开 D1</strong>。</p>
+<hr />
+<h2 id="7-天主计划唯一表--照这个走">7 天主计划（唯一表 · 照这个走）</h2>
+<h3 id="每天本册怎么读局部--宏观">每天「本册」怎么读（局部 → 宏观）</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>层次</th>
+<th>上午 · 进销存（打开就翻这些）</th>
+<th>完成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1</strong></td>
+<td><strong>词 + 句</strong></td>
+<td>总纲10句 → 第0章词典 → 2.0 十五秒 → 2.1 三十秒 → 2.3 名片【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D2</strong></td>
+<td><strong>单个机制</strong></td>
+<td>4.1 三条状态机+外卖比方 → 4.2 乐观锁+取号比方 → 4.3
+五千元审批【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D3</strong></td>
+<td><strong>链路串起来</strong></td>
+<td>3.1 五步问数 → 3.2 出库写路径 → 4.4–4.6 财务调拨权限 → 5.1
+问数两层+填空比方【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D4</strong></td>
+<td><strong>AI 模块</strong></td>
+<td>5.3 制度RAG → 5.4 十三工具 → 5.5 识票/建议 → 5.1
+进阶问法表【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D5</strong></td>
+<td><strong>质量与基础</strong></td>
+<td>第6章测试真数 → 第7章语言基础 → 第8章系统设计两题【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D6</strong></td>
+<td><strong>拼成故事</strong></td>
+<td>第9章简历HR → 第10章题单+追问20连 → 10.5 面试实录【必】</td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td><strong>D7</strong></td>
+<td><strong>整场演练</strong></td>
+<td>第11章Demo七步 → 合上书自测8题 → 附录A数字卡 → 附录B防错【必】</td>
+<td>[ ]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="同一天下午--全书原编号接续">同一天下午 · 全书（原编号接续）</h3>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>下午 · 本册之外</th>
+<th>晚上检测抓手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D9→第1天</strong></td>
+<td><strong>D9</strong>：R5–R8 + R11</td>
+<td>30秒 + 一句RAG</td>
+</tr>
+<tr>
+<td><strong>D10→第2天</strong></td>
+<td><strong>D10</strong>：A1–A3 ReAct/FC</td>
+<td>状态机口述 + ReAct四步</td>
+</tr>
+<tr>
+<td><strong>D11→第3天</strong></td>
+<td><strong>D11</strong>：A8四层 + A10 LangGraph</td>
+<td>问数口诀 + 四层评估</td>
+</tr>
+<tr>
+<td><strong>D12→第4天</strong></td>
+<td><strong>D12</strong>：Vue + SpringMVC</td>
+<td>13工具分类</td>
+</tr>
+<tr>
+<td><strong>D13→第5天</strong></td>
+<td><strong>D13</strong>：算法第2组 + 考前速览</td>
+<td>数字卡默写</td>
+</tr>
+<tr>
+<td><strong>D14→第6天</strong></td>
+<td><strong>D14</strong>：设计五步 + Prompt</td>
+<td>STAR + 设计不看稿</td>
+</tr>
+<tr>
+<td><strong>D15→第7天</strong></td>
+<td><strong>D15</strong>：只复习速览 + 数字卡</td>
+<td>过防错清单</td>
+</tr>
+</tbody>
+</table>
+<p><strong>说明：</strong>
+两边咬合即可，不要求同一天「讲完」；全书编号不重排；本册按上表
+D1–D7。</p>
+<hr />
+<h2 id="全文地图10-秒定位">全文地图（10 秒定位）</h2>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>干什么</th>
+<th>属于哪天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总纲 + 第0章</td>
+<td>词与句（最局部）</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>第2章</td>
+<td>15/30/60秒 + 名片</td>
+<td>D1</td>
+</tr>
+<tr>
+<td>第4章 4.1–4.3</td>
+<td>状态机 / 锁 / 审批</td>
+<td>D2</td>
+</tr>
+<tr>
+<td>第3章 + 4.4–4.6 + 5.1</td>
+<td>链路 + 问数入口</td>
+<td>D3</td>
+</tr>
+<tr>
+<td>第5章其余</td>
+<td>AI 模块</td>
+<td>D4</td>
+</tr>
+<tr>
+<td>第6–8章</td>
+<td>测试 / 基础 / 设计</td>
+<td>D5</td>
+</tr>
+<tr>
+<td>第9–10章</td>
+<td>简历 / 题单 / 实录</td>
+<td>D6</td>
+</tr>
+<tr>
+<td>第11章 + 自测 + 附录A/B</td>
+<td>整场</td>
+<td>D7</td>
+</tr>
+<tr>
+<td>附录 C–F</td>
+<td>反问 / 三项目 / 口径</td>
+<td>随用</td>
+</tr>
+<tr>
+<td><strong>第12章评测</strong></td>
+<td><strong>空，出结果再填</strong></td>
+<td>有数再补</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="第0章-白话概念词典">第0章 白话概念词典</h1>
+<h2 id="01-业务词">0.1 业务词</h2>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进销存</td>
+<td>进货、卖货、仓库还剩多少</td>
+</tr>
+<tr>
+<td>中心仓</td>
+<td>主仓库，门店从这拿货</td>
+</tr>
+<tr>
+<td>安全库存</td>
+<td>低于此数要补货</td>
+</tr>
+<tr>
+<td>出库/入库</td>
+<td>货出去库存减 / 货进来库存加</td>
+</tr>
+<tr>
+<td>调拨</td>
+<td>仓与仓之间搬家</td>
+</tr>
+<tr>
+<td>应收/部分收款</td>
+<td>货卖了钱没收全 / 收了一部分</td>
+</tr>
+<tr>
+<td>回款率</td>
+<td>已收 ÷ 应收</td>
+</tr>
+<tr>
+<td>序列号</td>
+<td>高价品一物一码可追溯</td>
+</tr>
+<tr>
+<td>审批阈值</td>
+<td>超多少钱要管理员点头（本项目5000元）</td>
+</tr>
+<tr>
+<td>试算平衡</td>
+<td>借方合计 = 贷方合计</td>
+</tr>
+<tr>
+<td>发票</td>
+<td>对已出库销售单开票，可作废</td>
+</tr>
+</tbody>
+</table>
+<h2 id="02-架构与部署">0.2 架构与部署</h2>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双栈</td>
+<td>业务 Java，AI Python</td>
+</tr>
+<tr>
+<td>代理转发</td>
+<td>Java 把 AI 请求转给 Python（统一登录限流）</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>前端5173 · Java8081 · Python8000</td>
+</tr>
+<tr>
+<td>演示库/测试库</td>
+<td>jxc 演示 · jxc_test 单测，互不污染</td>
+</tr>
+</tbody>
+</table>
+<h2 id="03-数据库与接口">0.3 数据库与接口</h2>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>乐观锁</td>
+<td>更新带版本号，版本不对不改，防超卖</td>
+</tr>
+<tr>
+<td>状态机</td>
+<td>单据只能按白名单箭头走</td>
+</tr>
+<tr>
+<td>状态码</td>
+<td>200成功 400参数 401没登录 403权限 404无接口 429太频 500服务器错</td>
+</tr>
+</tbody>
+</table>
+<h2 id="04-ai-黑话">0.4 AI 黑话</h2>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问数</td>
+<td>人话问经营数字，系统变SQL去算</td>
+</tr>
+<tr>
+<td>规则问数</td>
+<td>指标写死，匹配就套模板（稳）</td>
+</tr>
+<tr>
+<td>开放问数</td>
+<td>规则不认识时让模型看表结构现写SQL（宽）</td>
+</tr>
+<tr>
+<td>沙箱</td>
+<td>只许查不许改 + 表白名单 + 限行数</td>
+</tr>
+<tr>
+<td>语义层</td>
+<td>毛利=销售额-成本 等口径唯一定义处</td>
+</tr>
+<tr>
+<td>时间锚点</td>
+<td>演示数据只到 2026-12-01</td>
+</tr>
+<tr>
+<td>检索增强问答</td>
+<td>先搜制度文档再回答（RAG）</td>
+</tr>
+<tr>
+<td>智能体</td>
+<td>模型自己选工具（本项目12个）</td>
+</tr>
+<tr>
+<td>识票OCR</td>
+<td>图片抽出金额、供应商等字段</td>
+</tr>
+</tbody>
+</table>
+<h2 id="05-面试黑话速查">0.5 面试黑话速查</h2>
+<p>幂等=重复执行结果一样 · 乐观锁=版本号 · 限流=限次数 · 审计=谁改了什么
+· 降级=主路挂走备用 · 金标=人工标准答案</p>
+<hr />
+<h1 id="第一章-业务到底在干嘛">第一章 业务到底在干嘛</h1>
+<h2 id="11-一句话">1.1 一句话</h2>
+<p><strong>小家电品牌中心仓进销存 + 一层
+AI</strong>：采购销售库存财务审批知识库在
+Java；问数、制度问答、识票、补货建议在 Python。</p>
+<h2 id="12-打比方可对面试官说">1.2 打比方（可对面试官说）</h2>
+<blockquote>
+<p>仓库像会记账的大柜子：进货记一笔，卖货扣一笔，柜子间搬家记调拨，钱没收全记应收。AI
+不搬柜子，只回答「上月赚了多少」「制度怎么规定」。</p>
+</blockquote>
+<h2 id="13-边界明确不做">1.3 边界（明确不做）</h2>
+<ul>
+<li>不做天气闲聊（没数据源就直说）</li>
+<li><strong>不让模型扣库存、改权限、动钱</strong></li>
+<li>问数只读不写</li>
+</ul>
+<h2 id="14-双项目防串台">1.4 双项目防串台</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>定位</th>
+<th>口诀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知流</td>
+<td>办公/工单 AI</td>
+<td>办公与工单</td>
+</tr>
+<tr>
+<td><strong>进销存（本）</strong></td>
+<td><strong>仓和钱</strong></td>
+<td>仓和钱</td>
+</tr>
+<tr>
+<td>LedgerLens</td>
+<td>年报披露审查</td>
+<td>审年报</td>
+</tr>
+</tbody>
+</table>
+<p>同场只深挖一个，其它一句带过。</p>
+<h3
+id="主动定调句同场两项目时先说这句">主动定调句（同场两项目时先说这句）</h3>
+<blockquote>
+<p>知流偏<strong>对话式 AI 产品 +
+检索评测</strong>，进销存偏<strong>业务系统 +
+数据智能</strong>——一个证明我会做智能体和评测，一个证明我能扛 ERP
+业务深度和双栈工程。</p>
+</blockquote>
+<hr />
+<h1 id="第二章-项目一页纸必须背到顺">第二章
+项目一页纸（必须背到顺）</h1>
+<h2 id="20-极简-15-秒忘词先说这三句">2.0 极简 15
+秒（忘词先说这三句）</h2>
+<ol type="1">
+<li>我做的是<strong>小家电进销存 + AI</strong>。</li>
+<li><strong>单据和库存走
+Java</strong>（状态机、防超卖、审批）；<strong>问数和制度走
+Python</strong>（沙箱、检索）。</li>
+<li>原则是 <strong>AI 只读不写</strong>，确定性流程不让模型碰。</li>
+</ol>
+<hr />
+<h2 id="21-30秒口述直接背">2.1 30秒口述（直接背）</h2>
+<blockquote>
+<p>我做的是<strong>小家电进销存智能中台</strong>：中心仓采购、销售、库存、财务、审批用
+<strong>Java</strong>——<strong>乐观锁扣库存</strong>、<strong>状态机白名单</strong>、<strong>金额阈值审批</strong>、<strong>三级角色</strong>。上面
+<strong>Python
+AI</strong>：<strong>问数</strong>（自然语言→SQL→沙箱）、<strong>制度问答</strong>、<strong>识票</strong>、<strong>补货建议</strong>，外加<strong>多工具智能体</strong>。原则：<strong>确定性流程走
+Java，不确定性理解走 AI</strong>，扣库存不让模型插手。</p>
+</blockquote>
+<h2 id="22-60秒追加">2.2 60秒追加</h2>
+<blockquote>
+<p>拆两栈是因为业务要事务权限、AI 要迭代速度。写永远回 Java
+校验；质量上单测隔离演示库，跨服务冒烟覆盖登录→单据→问数→智能体。</p>
+</blockquote>
+<h2 id="23-名片只背真数">2.3 名片（只背真数）</h2>
+<pre><code>角色 admin / operator / viewer
+端口 5173 · 8081 · 8000
+库   MySQL jxc（演示）· jxc_test（单测）
+采购 草稿→已下单→部分入库→已入库（可取消/可退货）
+销售 草稿→已审批→已出库→已完成/已退货
+调拨 草稿→已发出→已收货→已完成
+阈值 采购 &gt;5000元需审批（可配）
+库存 乐观锁 version，并发零超卖（单测）
+问数 8指标：销售额/毛利/毛利率/销量/订单数/客单价/成本/客户数（含TopN/环比/占比/趋势）
+智能体 13工具
+限流 登录10/分 · 接口120/分
+演示日 2026-12-01（问明天明确拒绝）
+测试 Java12/12 · Python 问数16 金标回归12 智能体8 沙箱8 开放8 检索2 识票2 · 冒烟54/54</code></pre>
+<blockquote>
+<p><strong>正式评测未跑 → 第12章空着，有数再填。</strong></p>
+</blockquote>
+<h2 id="24-技术栈一句话">2.4 技术栈一句话</h2>
+<blockquote>
+<p>React + Vite + TS + Tailwind；Java Spring Boot + MySQL；Python
+FastAPI + LangGraph + 本地向量 + 本地OCR。</p>
+</blockquote>
+<h2 id="25-架构口述图20秒">2.5 架构口述图（20秒）</h2>
+<pre><code>React ──JWT──► Java:8081（业务唯一写入口）
+                 状态机/乐观锁/审批/权限/限流/审计
+                 └─只读转发─► Python:8000
+                              规则问数→开放问数→沙箱
+                              制度检索 · 智能体13工具 · 识票/建议
+MySQL 8：jxc 演示 · jxc_test 单测</code></pre>
+<p>背诵顺序：前端 → Java写权限 → Python只读AI → 库。</p>
+<h2 id="26-四条设计原则">2.6 四条设计原则</h2>
+<ol type="1">
+<li>写在 Java，读可两边</li>
+<li>AI 只读，服务间令牌仅 GET</li>
+<li>状态白名单，非法流转 409，不靠前端藏按钮</li>
+<li>口径唯一，毛利公式只在语义层写一次</li>
+</ol>
+<hr />
+<h1 id="第三章-架构与端到端链路高频">第三章
+架构与端到端链路（高频）</h1>
+<h2 id="31-上月毛利多少路径">3.1 「上月毛利多少」路径</h2>
+<p>分 5 步念（每步一句人话）：</p>
+<ol type="1">
+<li><strong>前端：</strong> 用户点了「提问」，带着登录令牌打到
+Java。</li>
+<li><strong>Java：</strong> 验登录、验角色、掐限流，再把问题转给
+Python。</li>
+<li><strong>Python 认题：</strong>
+拆出时间（上月）、指标（毛利）、有没有「按/华东」。</li>
+<li><strong>算：</strong>
+先套固定模板；套不上再让模型写查询，<strong>过了检查才执行</strong>。</li>
+<li><strong>回：</strong>
+拼成中文答案；听不懂就回「能查这些…」，不甩工程黑话。</li>
+</ol>
+<h2 id="32-出库销售写路径">3.2 「出库销售」写路径</h2>
+<p>登录角色 → 建草稿 →（阈值则审批）→ 状态机到已出库 →
+<strong>乐观锁扣库存</strong>+流水+审计 → 自动总账分录 → 生成应收。</p>
+<h2 id="33-架构问答">3.3 架构问答</h2>
+<table>
+<thead>
+<tr>
+<th>问</th>
+<th>答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>为何不让大模型下单？</td>
+<td>金额库存要可审计可回滚</td>
+</tr>
+<tr>
+<td>为何AI不写库？</td>
+<td>越权幻觉写库是事故</td>
+</tr>
+<tr>
+<td>为何Java代理AI？</td>
+<td>统一登录限流审计，密钥不出后端</td>
+</tr>
+<tr>
+<td>为何单测分库？</td>
+<td>不污染演示数据</td>
+</tr>
+</tbody>
+</table>
+<h2 id="34-可用性三件套">3.4 可用性三件套</h2>
+<p>限流 10/120 · AI读超时约150s · 问数失败引导 ·
+智能体LLM挂走规则兜底。</p>
+<h2 id="35-核心表会说业务名">3.5 核心表（会说业务名）</h2>
+<p>产品、库存、库存流水、采购单、销售单、应收、收款流水、调拨、审批配置与记录、知识文档、审计日志、总账分录、发票、序列号、门店。</p>
+<hr />
+<h2 id="36-数据流与数据形状面试说实例别说类型签名">3.6
+数据流与数据形状（面试说「实例」别说「类型签名」）</h2>
+<h3 id="问数一次成功">问数一次成功</h3>
+<pre><code>入  {&quot;question&quot;:&quot;上月毛利多少&quot;,&quot;user_role&quot;:&quot;viewer&quot;}
+中间 规则认出 gross_profit + last_month → SQL 白名单校验 → 执行
+出  {&quot;status&quot;:&quot;ok&quot;,&quot;metric&quot;:&quot;gross_profit&quot;,
+     &quot;answer&quot;:&quot;上月毛利：16,400.00&quot;,
+     &quot;rows&quot;:[{&quot;dim&quot;:null,&quot;value&quot;:16400.0}]}</code></pre>
+<h3 id="问数听不懂">问数听不懂</h3>
+<pre><code>入  {&quot;question&quot;:&quot;今天天气怎么样&quot;}
+出  {&quot;status&quot;:&quot;error&quot;,
+     &quot;answer&quot;:&quot;我这边只管进销存的经营数据和公司制度，天气帮不上忙。能查这些：…&quot;}
+（answer 是给人看的，不出现「规则库/开放查询/NL2SQL」）</code></pre>
+<h3 id="出库写路径关键步骤不能省">出库写路径（关键步骤不能省）</h3>
+<pre><code>1 前端 POST 销售单 {items:[{productId,qty,price}], storeId}
+2 Java 登录校验 + 角色 operator+
+3 状态机：草稿 → 已审批 → 已出库（非法箭头 409）
+4 乐观锁扣库存：version 匹配才减；0 行 → 冲突
+5 写库存流水 + 审计 {who, action, target, before/after}
+6 生成总账分录（借应收 / 贷收入等）+ 应收单
+出  {&quot;orderNo&quot;:&quot;SO...&quot;,&quot;status&quot;:&quot;SHIPPED&quot;,&quot;stockReduced&quot;:true}</code></pre>
+<h3 id="部分收款形状">部分收款形状</h3>
+<pre><code>应收 {sale_order_no, total_amt:18000, paid_amt:6000, status:&quot;PARTIAL&quot;}
+再收 12000 → status:&quot;PAID&quot;
+收款金额 ≤0 → 400</code></pre>
+<h3 id="智能体现在库存">智能体现在库存</h3>
+<pre><code>入  {&quot;question&quot;:&quot;现在库存还有多少&quot;}
+步骤 plan → stock_snapshot → 观察 qty → FINISH
+出  answer 必须来自工具返回的 qty，禁止模型编数</code></pre>
+<h3 id="审批风险agent">审批风险（Agent）</h3>
+<pre><code>入  GET /api/approval/PURCHASE/{no}/risk
+出  {level:&quot;high&quot;, score:75, reasons:[...], summary:&quot;风险高…建议驳回…&quot;,
+     recommendation:&quot;reject&quot;, source:&quot;agent+multi&quot;,
+     agent:{plan:[&quot;risk_assess&quot;,&quot;knowledge&quot;,&quot;stock_snapshot&quot;],
+            tools_used:[...], rounds:3}}</code></pre>
+<h3 id="补货建议--采购草稿">补货建议 → 采购草稿</h3>
+<pre><code>入  POST /api/purchase/from-suggest {productId, qty}
+出  {orderNo:&quot;PO...&quot;, status:&quot;DRAFT&quot;, totalAmt:2990, product:&quot;美的电饭煲&quot;, needApproval:false}</code></pre>
+<hr />
+<h1 id="第四章-java-业务主干状态机专区">第四章 Java
+业务主干（状态机专区）</h1>
+<h2 id="41-状态机总表必背">4.1 状态机总表（必背）</h2>
+<p><strong>采购：</strong> 草稿 → 已下单 → 部分入库 →
+已入库；可取消；<strong>已收货/已入库可采购退货（扣回库存）</strong>
+<strong>销售：</strong> 草稿 → 已审批 → 已出库 →
+已完成；可已退货；可取消 <strong>调拨：</strong> 草稿 → 已发出 → 已收货
+→ 已完成；可取消</p>
+<p>口诀：白名单箭头 · 跳步回退冲突错 · 退货回库存 · 取消只在早期。
+<strong>打比方：</strong>
+状态机像<strong>点外卖</strong>——只能「下单→骑手取餐→送达」，不能没取餐就显示已送达；系统里就是「只能下一状态，不能跳、不能倒」。</p>
+<p>（库里是英文状态，面试说中文即可，追问再报英文。）</p>
+<h2 id="42-库存与乐观锁并发必考">4.2 库存与乐观锁（并发必考）</h2>
+<blockquote>
+<p>更新时带版本号和库存足够条件；版本不对更新0行。两人抢最后1件只成一人，不会超卖。</p>
+</blockquote>
+<p>SQL形态：UPDATE stock SET qty=qty-?, version=version+1 WHERE ... AND
+qty&gt;=? AND version=? <strong>打比方：</strong>
+像<strong>取号排队改库存</strong>——你先看一眼号码（版本），改的时候必须还是那个号；别人先改了号就变了，你这次作废，重来。两个人抢最后
+1 件，只有一个人成功。</p>
+<p>单测故事：<strong>50 线程同时扣 30、库存初始 100 → 成功恰好 3
+次、库存=10、超卖 0</strong>（与业务同一读版本再扣路径）。</p>
+<h2 id="43-金额阈值审批">4.3 金额阈值审批</h2>
+<p>配置：业务类型 → 阈值（默认采购5000）→
+开关。未审批不得已下单（<strong>服务端409</strong>）。管理员审批留痕。
+<strong>追问「藏按钮够吗」→ 不够，服务端必须再拦。</strong></p>
+<p><strong>AI 审批风险（C · Agent 多工具）：</strong><br />
+选中草稿单 → Java 汇总近10单均值/供应商史/阈值 → Python <strong>Agent
+三步</strong>：<code>risk_assess</code> 打分 → <code>knowledge</code>
+查制度（超5000须批）→ <code>stock_snapshot</code> 读库存 →
+<strong>处置建议</strong>（通过/核实/驳回）。<br />
+前端展示：等级、分数、原因、<strong>工具链
+chips</strong>；高风险审批二次确认；AI 挂只显示阈值判断。<br />
+演示：新供应商 + 金额 20000 建单 → 点行看「Agent · 多工具」横幅 →
+审批。</p>
+<h2 id="44-财务应收">4.4 财务应收</h2>
+<p>出库生成应收（总额/已收/未收·部分·已结清）；收款金额&gt;0；收满结清，否则部分收款；看板算回款率。</p>
+<h2 id="45-其它域一句话">4.5 其它域一句话</h2>
+<p>调拨=仓间四段状态 · 发票=对已出库开票可作废防重 ·
+总账=出入收款自动分录试算平衡 · 序列号=高价品追溯 ·
+门店=多店主数据。</p>
+<h2 id="46-权限三级">4.6 权限三级</h2>
+<p>管理员审批改阈值 · 操作员建单出库退货收款 · 只读看数问AI。
+无令牌401，角色不够403，<strong>服务间令牌只读</strong>。</p>
+<h2 id="47-审计与日志">4.7 审计与日志</h2>
+<p>关键动作记谁/何时/对象/前后值；日志滚动带请求号。</p>
+<hr />
+<h1 id="第五章-ai-五件套最可能深挖">第五章 AI 五件套（最可能深挖）</h1>
+<h2 id="51-问数两层必背">5.1 问数两层（必背）</h2>
+<p><strong>打比方（先记这个再看图）：</strong></p>
+<ul>
+<li><strong>规则层</strong> = 填空题：题目类型见过，直接套公式。</li>
+<li><strong>开放层</strong> =
+问答题：没见过，让学霸（模型）写步骤，但<strong>草稿纸要检查</strong>（沙箱）才誊到卷子上。</li>
+<li><strong>沙箱</strong> =
+检查员：只许查不许改、只认这几张表、条数不能太多。</li>
+</ul>
+<pre><code>问题
+ ├─ 规则层：指标别名+时间词+过滤/分组 → 模板SQL（快、稳）
+ └─ 规则不认识 → 开放层：表结构+日期锚点 → 模型写SQL
+        ↓
+     沙箱（只读/白名单/限行）→ 执行 → 中文解释
+        ↓
+     仍失败 → 人话引导「能查这些…」（禁黑话）</code></pre>
+<p><strong>8指标：</strong>
+销售额、毛利、毛利率、销量、订单数、客单价、成本、客户数。
+<strong>进阶（全部已实测）：</strong> 前N名 · 最多/最低 · 两指标同问 ·
+本月比上月环比 · 同比去年 · 各品类占比 · 近7天按天趋势 · 按月汇总 ·
+按周汇总。</p>
+<table>
+<thead>
+<tr>
+<th>问法类型</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单值</td>
+<td>上月毛利多少</td>
+</tr>
+<tr>
+<td>过滤</td>
+<td>华东本月销售额</td>
+</tr>
+<tr>
+<td>TopN</td>
+<td>前3名品类销售额</td>
+</tr>
+<tr>
+<td>环比/同比</td>
+<td>本月比上月毛利 / 同比去年销售额</td>
+</tr>
+<tr>
+<td>两指标</td>
+<td>毛利和销售额分别是多少</td>
+</tr>
+<tr>
+<td>占比</td>
+<td>各品类销售额占比</td>
+</tr>
+<tr>
+<td>趋势</td>
+<td>近7天销量趋势</td>
+</tr>
+<tr>
+<td>汇总</td>
+<td>按月销售额 / 按周销量</td>
+</tr>
+<tr>
+<td>开放兜底</td>
+<td>认不出的口语 → 模型写 SQL → 沙箱</td>
+</tr>
+</tbody>
+</table>
+<p><strong>时间：</strong>
+今天昨天前天本周上周本月上月今年去年最近3/7天…
+<strong>未来时间（明天/下周）：</strong>
+明确拒绝，不静默变「全部时间」。 <strong>过滤 vs 分组：</strong>
+「华东销售额」是过滤；带「按/哪个/各」才分组。</p>
+<p><strong>沙箱四条：</strong> 只许查询 · 表白名单 · 聚合形态受限 ·
+强制限行数。</p>
+<h2 id="52-规则-vs-开放">5.2 规则 vs 开放</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>规则层</th>
+<th>开放层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL来源</td>
+<td>固定模板</td>
+<td>模型按表结构现写</td>
+</tr>
+<tr>
+<td>作用</td>
+<td>稳、快、可测</td>
+<td>补长尾问题</td>
+</tr>
+<tr>
+<td>风险</td>
+<td>覆盖窄</td>
+<td>可能写错→必须沙箱</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三句口诀：</strong>
+规则保精度，开放保覆盖，中间隔一层白名单校验。
+<strong>修过的故事：</strong> 「前天」曾被吞成全部时间 →
+补时间词与优先级；禁止修复时把毛利悄悄改成销售额。</p>
+<h2 id="53-制度问答检索增强--raglanggraph">5.3 制度问答（检索增强 /
+RAG，LangGraph）</h2>
+<p><strong>离线入库：</strong> Java 发布制度正文（主数据）→ 切块 →
+本地中文向量化 → 存本地向量库。<br />
+<strong>在线问答（LangGraph 编排）：</strong> 相关性打分 →
+查询改写（有限次）→ 检索 → 生成带来源 → <strong>幻觉校验</strong> →
+答案校验。<br />
+<strong>原则：</strong> 文档在
+Java；<strong>向量是可重建派生索引</strong>，挂了可重建，不丢业务数据。<br />
+<strong>和问数分工：</strong> 查制度/流程走
+RAG；查经营数字走问数，不混用。</p>
+<hr />
+<h2 id="54-多工具智能体13工具">5.4 多工具智能体（13工具）</h2>
+<p>流程：<strong>先简短计划 → 思考 → 调工具 → 再思考 →
+收口</strong>（有轮次上限防死循环）。</p>
+<p>工具按类背（13个）：问数、制度检索、真实库存、财务汇总、审计尾巴、指标目录、识票、补货建议、调拨列表、试算平衡、发票列表、门店列表、<strong>风险打分
+risk_assess</strong>。</p>
+<p><strong>硬规则：</strong>
+数字必须来自工具返回，禁止编造；库存/制度优先专用工具。
+<strong>LLM挂了：</strong> 规则路由兜底，接口不500。</p>
+<h2 id="55-识票与补货建议">5.5 识票与补货建议</h2>
+<p>空图400；<strong>采购页可上传发票 →
+自动填供应商+金额</strong>；建议优先吃<strong>真实库存</strong>（30天日均出库、呆滞天数），看板可
+<strong>一键生成采购草稿</strong>（from-suggest）。</p>
+<h2 id="56-ai-高频追问">5.6 AI 高频追问</h2>
+<table>
+<thead>
+<tr>
+<th>追问</th>
+<th>答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幻觉怎么防？</td>
+<td>数字只来自执行结果；制度回检索上下文</td>
+</tr>
+<tr>
+<td>SQL注入？</td>
+<td>不拼用户原文；白名单列+只读+限形态</td>
+</tr>
+<tr>
+<td>写错SQL？</td>
+<td>沙箱拒执行；给引导不给假数字</td>
+</tr>
+<tr>
+<td>为何还要规则层？</td>
+<td>可测、延迟低、口径稳</td>
+</tr>
+<tr>
+<td>成本？</td>
+<td>规则不烧模型；开放/智能体才调用</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="第六章-测试与质量真数">第六章 测试与质量（真数）</h1>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java单测（状态机权限财务并发）</td>
+<td>12/12</td>
+</tr>
+<tr>
+<td>Python 问数/金标/智能体/沙箱/开放/检索/识票</td>
+<td>见名片数字</td>
+</tr>
+<tr>
+<td>跨服务冒烟</td>
+<td>54/54</td>
+</tr>
+<tr>
+<td>前端类型检查+构建</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>测试库</td>
+<td>jxc_test 不污染 jxc</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工程故事（STAR弹药）：</strong></p>
+<ol type="1">
+<li>时间词静默错数 → 补词典+拒未来时间+回归测试</li>
+<li>指标漂移风险 → 禁止修复时静默改指标</li>
+<li>启动知识索引未登录失败 → 系统身份重建成功</li>
+</ol>
+<p><strong>诚实边界：</strong> 演示口令在登录页（便于一键体验）·
+问数非任意SQL · 时延有波动有兜底 ·
+<strong>正式评测见第12章空表</strong>。</p>
+<hr />
+<h1 id="第七章-语言与后端基础结合项目讲">第七章
+语言与后端基础（结合项目讲）</h1>
+<h2 id="71-java--spring够用深度">7.1 Java / Spring（够用深度）</h2>
+<ul>
+<li>依赖注入：服务由容器装配，方便单测替换</li>
+<li>事务边界：扣库存 + 流水 + 单据状态要在同一事务，失败一起回滚</li>
+<li>异常映射：业务错误 → 统一 JSON（code/msg），不裸抛堆栈</li>
+<li>过滤器：登录限流、请求编号、鉴权</li>
+<li>更新库存：带 version 的条件更新（乐观锁）</li>
+</ul>
+<h2 id="72-python--fastapi">7.2 Python / FastAPI</h2>
+<ul>
+<li>路由分层：问数 / 检索 / 智能体 / 识票</li>
+<li>密钥只在环境变量，不进代码库</li>
+<li>与 Java 之间：服务间令牌，<strong>只允许读</strong></li>
+</ul>
+<h2 id="73-http--安全">7.3 HTTP / 安全</h2>
+<ul>
+<li>无状态令牌登录；角色在<strong>服务端</strong>校验</li>
+<li>错误码语义：400/401/403/404/409/429/500 各管一段</li>
+<li>限流：窗口计数，超限 429</li>
+</ul>
+<h2 id="74-数据库">7.4 数据库</h2>
+<ul>
+<li>事务、唯一约束、业务校验</li>
+<li>乐观锁列 version</li>
+<li>演示库与测试库分离（jxc / jxc_test）</li>
+</ul>
+<h2 id="75-结合项目怎么答你-javapython-熟吗">7.5 结合项目怎么答「你
+Java/Python 熟吗」</h2>
+<blockquote>
+<p>「业务写在 Spring 单体：状态机、审批、财务、限流过滤器；AI 在
+FastAPI：问数管道、检索、智能体。双端用 HTTP +
+令牌衔接，密钥不出后端。」</p>
+</blockquote>
+<hr />
+<h1 id="第八章-系统设计实习生模板">第八章 系统设计（实习生模板）</h1>
+<p><strong>五步：</strong> 需求澄清 → 核心表 → 接口权限 → 关键路径+降级
+→ 扩展点。</p>
+<p><strong>例题A 智能补货助手：</strong> 规则先出建议 →
+数据不全再问模型解释 → <strong>建议只读，确认仍走采购状态机</strong>。
+<strong>例题B 制度问答：</strong> 权限切块可重建索引 → 检索生成带引用 →
+固定问题集评测（<strong>数字待填</strong>）。</p>
+<p>追问速查：高并发扣库存→乐观锁/队列 · 多仓→调拨 · 审计→只追加 ·
+多租户→隔离。</p>
+<hr />
+<h1 id="第九章-简历--口述--hr--错题本">第九章 简历 · 口述 · HR ·
+错题本</h1>
+<h2 id="91-简历项目行数字与名片一致">9.1
+简历项目行（数字与名片一致）</h2>
+<blockquote>
+<p>进销存智能中台：React + Spring Boot + Python
+双栈；采购/销售/库存/财务状态机与乐观锁防超卖、阈值审批、三级权限；AI
+规则+开放问数（沙箱只读）、制度检索、智能体与OCR；单测与跨服务冒烟全绿。</p>
+</blockquote>
+<h2 id="92-两分钟口述">9.2 两分钟口述</h2>
+<p>30秒定位 → 两栈架构 → 深挖<strong>一个状态机 + 一个AI点</strong> →
+测试分库+冒烟 → 边界AI不写库。</p>
+<h2 id="93-最大困难star">9.3 「最大困难」STAR</h2>
+<p>情境：问数要稳又要覆盖口语 → 行动：两层+沙箱，修时间词，文案去黑话 →
+结果：单测冒烟全绿，错数有回归锁住。</p>
+<h2 id="94-hr--开场">9.4 HR / 开场</h2>
+<p>为何做：贴近真实ERP又能安全加AI · 为何不写库：可审计可回滚 ·
+方向：后端/大模型应用（按投递改）。</p>
+<h2 id="95-错题本">9.5 错题本</h2>
+<p>（空，每天模拟后补一行：问题 · 正确答法 · 日期）</p>
+<hr />
+<h1 id="第十章-题单--计划--模拟面">第十章 题单 + 计划 + 模拟面</h1>
+<h2 id="101-分层题单">10.1 分层题单</h2>
+<p><strong>A 业务：</strong>
+闭环？部分收款？调拨四段？何时开票？回款率？ <strong>B
+状态机库存：</strong> 画销售状态机？为何乐观锁？跳步？退货回库？
+<strong>C 审批权限：</strong> 阈值在哪？藏按钮行吗？三级差在哪？
+<strong>D 问数：</strong> 规则开放差？沙箱拦什么？明天为何拒？毛利公式？
+<strong>E 智能体检索：</strong> 13工具分几类？数字防编？制度挂了？
+<strong>F 质量：</strong> 为何分库？冒烟测啥？限流参数？密钥？ <strong>G
+取舍：</strong> 为何不全开放写库？演示截止日？</p>
+<p><strong>优先级：</strong> A/B/C/D 必会 → E/F → G+系统设计。</p>
+<h2 id="102-模拟面试流程">10.2 模拟面试流程</h2>
+<p>30秒不看稿 → 追问状态机并发 → 追问问数分层 → 最大困难 → 反问2个。</p>
+<h2 id="103-追问20连每题20秒">10.3 追问20连（每题≤20秒）</h2>
+<p>1 采购四态？ 2 销售能直达已完成？（否，要出库） 3 超卖？乐观锁 4
+阈值？5000可配 5 只读能收款？否 6 AI能改库存？否 7 问数几层？规则+开放 8
+指标？8 9 沙箱三条？只读白名单限行 10 为何测试库？防污染 11
+登录限流？10/分 12 智能体轮次？有上限 13 向量能重建？能 14
+草稿能开票？否 15 试算看什么？借贷合计 16 序列号？高价品 17
+仓库？中心/华南/华北 18 服务间能POST？否 19 演示日？2026-12-01 20
+和知流？仓和钱 vs 办公工单</p>
+<h2 id="104-反问面试官">10.4 反问面试官</h2>
+<p>1 团队更偏业务中台还是算法侧？ 2 实习先扛业务迭代还是AI链路？</p>
+<hr />
+<h2 id="105-面试实录问--答--追问可直接背">10.5 面试实录（问 → 答 →
+追问，可直接背）</h2>
+<p><strong>Q1：为什么拆成 Java + Python？</strong><br />
+A：确定性流程（扣库存、审批、收款）要事务和权限，放
+Java；自然语言理解迭代快，放 Python。前端只打 Java，AI 由 Java
+代理转发，密钥和限流收在后端。</p>
+<p><strong>追问：AI 挂了怎么办？</strong><br />
+A：业务不依赖 AI 写路径；问数/智能体有超时和人话降级，接口不 500。</p>
+<p><strong>Q2：状态机怎么保证不乱跳？</strong><br />
+A：服务端白名单「当前状态 →
+允许的下一状态」，非法迁移直接冲突错误（409）；测试覆盖「草稿直接出库」这类非法路径。</p>
+<p><strong>追问：只藏前端按钮行吗？</strong><br />
+A：不行，服务端必须再拦，否则改包就能绕过。</p>
+<p><strong>Q3：问数为什么还要规则层，不上全开放？</strong><br />
+A：规则层可测、延迟低、口径稳；开放层补长尾。中间隔沙箱：只读、表白名单、限行。规则失败不静默给错数，给引导。</p>
+<p><strong>追问：「明天卖了多少」为什么拒答？</strong><br />
+A：演示数据只到
+2026-12-01，宁可明确拒绝，也不把未来时间静默算成全部时间。</p>
+<p><strong>Q4：最大困难？</strong><br />
+A：（STAR）口语时间词导致错数 → 补词典 + 未来时间拒绝 +
+回归测试锁住；同时开放问数补覆盖，但禁止修复过程改指标。</p>
+<hr />
+<h1 id="第十一章-demo-动线被要求演示时">第十一章 Demo
+动线（被要求演示时）</h1>
+<h2 id="111-面试前一天跑通">11.1 面试前一天跑通</h2>
+<pre><code>Python :8000 → Java :8081（MySQL jxc）→ 前端 :5173
+健康：http://127.0.0.1:8081/actuator/health
+     http://127.0.0.1:8000/health
+登录 admin / admin123</code></pre>
+<h2 id="112-七步走查">11.2 七步走查</h2>
+<p>1 看板（低库存 → <strong>一键建采购草稿</strong>） 2
+采购：新供应商大额单 → <strong>点行看 Agent 三工具风险</strong> → 审批 →
+下单 → <strong>收货入库</strong>（可演示退货） 3 销售：出库扣库存 →
+退货回库存 4 财务：部分收款 → 回款率 5 调拨 + 序列号 +
+<strong>分仓库存</strong> 6 试算平衡 + 开票 7 AI：问毛利/占比/趋势 →
+问制度 → 智能体库存；可选 <strong>OCR 填采购表单</strong></p>
+<h2 id="113-plan-b服务起不来">11.3 Plan B（服务起不来）</h2>
+<p>口述架构+数字+指README测试命令；强调「本机单测与冒烟已全绿，演示环境没起不影响正确性」。</p>
+<h2 id="114-demo-别说错三句">11.4 Demo 别说错三句</h2>
+<p>1 不说「AI自动下单改库存」 2 不说「随便什么SQL都能跑」 3
+<strong>不报未跑的评测数字</strong></p>
+<hr />
+<h1 id="合上书自测-8-题小白过关线">合上书自测 8 题（小白过关线）</h1>
+<p>盖住答案，口头答；卡住就回对应章节。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>问题</th>
+<th>答案要点</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>项目一句话？</td>
+<td>仓库进销存 + 一层 AI；Java 管写，Python 管懂</td>
+<td>总纲</td>
+</tr>
+<tr>
+<td>2</td>
+<td>销售单四态？</td>
+<td>草稿→已审批→已出库→已完成</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>怎么防超卖？</td>
+<td>库存带版本号，对不上不改</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>超多少要审批？</td>
+<td>5000，可配，服务端拦</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>问数两层？</td>
+<td>规则填空 + 开放问答，中间沙箱</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>AI 能下单吗？审批风险走什么？</td>
+<td>不能下单；风险=Agent三工具+处置建议</td>
+<td>1.3 / 4.3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>明天卖了多少？</td>
+<td>数据只到 2026-12-01，明说查不了</td>
+<td>5.1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>测过什么？</td>
+<td>Java 12/12、冒烟 54/54、超卖 0；评测数字未填</td>
+<td>第6/12章</td>
+</tr>
+</tbody>
+</table>
+<p><strong>过关：</strong> 8 题 7 对以上再进模拟面。</p>
+<hr />
+<h1 id="附录-a--真数字速记卡面试前5分钟">附录 A ·
+真数字速记卡（面试前5分钟）</h1>
+<pre><code>阈值5000 · 限流10/120 · 指标8 · 工具13
+Java12/12 · 冒烟54/54 · 库jxc_test
+状态机三条 · 乐观锁version
+演示日2026-12-01 · 端口5173/8081/8000
+AI不写库 · 服务间只读 · 风险source=agent+multi · 13工具</code></pre>
+<p><strong>正式评测：</strong>（待填）</p>
+<hr />
+<h1 id="附录-b--防错清单">附录 B · 防错清单</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />演示口令 ≠ 生产安全方案</label></li>
+<li><label><input type="checkbox" />不报未跑的评测/性能数字</label></li>
+<li><label><input type="checkbox" />不说模型直接写生产库</label></li>
+<li><label><input type="checkbox" />状态机箭头不画反</label></li>
+<li><label><input type="checkbox" />知流 / LL / 本项目不串</label></li>
+<li><label><input
+type="checkbox" />「前天/明天」行为一句话能说清</label></li>
+</ul>
+<hr />
+<h1 id="附录-c--反问面试官">附录 C · 反问面试官</h1>
+<p>1 实习更常碰业务还是AI？ 2 线上AI回答质量怎么评？</p>
+<hr />
+<h1 id="附录-d--和知流--ledgerlens-怎么区分">附录 D · 和知流 /
+LedgerLens 怎么区分</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>知流</th>
+<th><strong>进销存（本）</strong></th>
+<th>LedgerLens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一句话</td>
+<td>办公工单AI</td>
+<td><strong>仓和钱</strong></td>
+<td>年报审查</td>
+</tr>
+<tr>
+<td>写路径</td>
+<td>工单审批</td>
+<td><strong>库存单据收款</strong></td>
+<td>审查批注</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>客服流程</td>
+<td><strong>问数制度智能体识票</strong></td>
+<td>解析规则审查</td>
+</tr>
+</tbody>
+</table>
+<p>同场策略：<strong>深挖本项目</strong>；知流一句带过；LL一句带过。</p>
+<hr />
+<h1 id="附录-e--全项目题目地图">附录 E · 全项目题目地图</h1>
+<p>业务→第1章 · 口述→第2 · 链路→第3 · 状态机→第4 · AI→第5 · 测试→第6 ·
+基础→第7 · 设计→第8 · 简历→第9 · 题单→第10 · Demo→第11 ·
+评测→第12（空）</p>
+<hr />
+<h1 id="附录-f--代码口径锚点防说错">附录 F · 代码口径锚点（防说错）</h1>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采购默认阈值</td>
+<td>配置5000，可改</td>
+</tr>
+<tr>
+<td>库存更新</td>
+<td>带version的条件更新</td>
+</tr>
+<tr>
+<td>问数链路</td>
+<td>理解→生成→校验→执行→解释</td>
+</tr>
+<tr>
+<td>智能体</td>
+<td>计划→循环思考行动→收口</td>
+</tr>
+<tr>
+<td>服务间</td>
+<td>仅只读GET</td>
+</tr>
+<tr>
+<td>演示日</td>
+<td>2026-12-01</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="第十二章-评测正式数字--待填">第十二章 评测（正式数字 ·
+待填）</h1>
+<blockquote>
+<p><strong>本章故意留空。</strong>
+金标规模、通过率、时延（P95）等<strong>跑完评测后</strong>再写入，避免面试报未验证数字。</p>
+</blockquote>
+<h2 id="121-评测方案有结果后整理">12.1 评测方案（有结果后整理）</h2>
+<ul>
+<li>范围：问数正确性 / 制度问答 /（可选）智能体端到端</li>
+<li>指标：通过率、错误类型分布、时延</li>
+<li>数据：金标题集规模与切分</li>
+</ul>
+<h2 id="122-结果表">12.2 结果表</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+<th>日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>（待填）</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="123-口述模板填完数字再背">12.3 口述模板（填完数字再背）</h2>
+<blockquote>
+<p>问数评测我们用金标问句……通过率……，主要错误是……，时延P95……。</p>
+</blockquote>
+<hr />
+<p><strong>文档结束。</strong>
+每天背完在第9章错题本记一行；评测跑完只改第12章和附录A对应行。</p>
+</body>
+</html>

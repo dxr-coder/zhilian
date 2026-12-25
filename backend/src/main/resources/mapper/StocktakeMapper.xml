@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 盘点域：快照 → 录实盘 → 差异确认调账 -->
+<mapper namespace="com.jxc.mapper.StocktakeMapper">
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, stocktake_no, status, warehouse, created_by, created_at, confirmed_at
+        FROM stocktake ORDER BY id DESC LIMIT 20
+    </select>
+
+    <select id="selectHeadByNo" resultType="java.util.HashMap">
+        SELECT id, stocktake_no, status, warehouse, created_by, created_at, confirmed_at
+        FROM stocktake WHERE stocktake_no=#{no}
+    </select>
+
+    <select id="selectItems" resultType="java.util.HashMap">
+        SELECT i.id, i.product_id, p.sku, p.name, i.system_qty, i.actual_qty,
+        (i.actual_qty - i.system_qty) AS diff
+        FROM stocktake_item i JOIN product p ON p.id=i.product_id
+        WHERE i.stocktake_id=#{stocktakeId} ORDER BY i.id
+    </select>
+
+    <insert id="insertHead">
+        INSERT INTO stocktake(stocktake_no, status, warehouse, created_by)
+        VALUES (#{no}, 'DRAFT', #{warehouse}, #{createdBy})
+    </insert>
+
+    <select id="selectIdByNo" resultType="java.lang.Long">
+        SELECT id FROM stocktake WHERE stocktake_no=#{no}
+    </select>
+
+    <insert id="insertItemsFromStock">
+        INSERT INTO stocktake_item(stocktake_id, product_id, system_qty)
+        SELECT #{stocktakeId}, product_id, qty FROM stock WHERE warehouse=#{warehouse}
+    </insert>
+
+    <select id="countItems" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM stocktake_item WHERE stocktake_id=#{stocktakeId}
+    </select>
+
+    <update id="updateActual">
+        UPDATE stocktake_item SET actual_qty=#{actual}
+        WHERE stocktake_id=#{stocktakeId} AND product_id=#{productId}
+    </update>
+
+    <select id="selectDiff" resultType="java.lang.Integer">
+        SELECT actual_qty - system_qty FROM stocktake_item
+        WHERE stocktake_id=#{stocktakeId} AND product_id=#{productId}
+    </select>
+
+    <select id="countMissing" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM stocktake_item
+        WHERE stocktake_id=#{stocktakeId} AND actual_qty IS NULL
+    </select>
+
+    <select id="selectDiffRows" resultType="java.util.HashMap">
+        SELECT product_id, system_qty, actual_qty, (actual_qty - system_qty) AS diff
+        FROM stocktake_item
+        WHERE stocktake_id=#{stocktakeId} AND actual_qty &lt;&gt; system_qty
+    </select>
+
+    <update id="adjustStock">
+        UPDATE stock SET qty = qty + #{diff}, version = version + 1,
+        updated_at=CURRENT_TIMESTAMP
+        WHERE product_id=#{productId} AND warehouse=#{warehouse}
+    </update>
+
+    <insert id="insertAdjustFlow">
+        INSERT INTO stock_flow(product_id, warehouse, direction, qty, ref_type, ref_id, remark)
+        VALUES (#{productId}, #{warehouse}, 'ADJUST', #{diff}, 'CHECK', #{refId}, #{remark})
+    </insert>
+
+    <update id="confirm">
+        UPDATE stocktake SET status='CONFIRMED', confirmed_at=CURRENT_TIMESTAMP
+        WHERE id=#{id}
+    </update>
+
+    <update id="cancel">
+        UPDATE stocktake SET status='CANCELLED' WHERE id=#{id}
+    </update>
+</mapper>

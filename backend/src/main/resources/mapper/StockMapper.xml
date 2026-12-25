@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 库存域：乐观锁扣减 · 入库 · 安全线 · 补货建议 -->
+<mapper namespace="com.jxc.mapper.StockMapper">
+
+    <select id="selectByProduct" resultType="java.util.HashMap">
+        SELECT id, product_id, warehouse, qty, version FROM stock
+        WHERE product_id=#{productId} AND warehouse=#{warehouse}
+    </select>
+
+    <update id="deductSubquery">
+        UPDATE stock SET qty = qty - #{qty}, version = version + 1, updated_at = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND warehouse = #{warehouse} AND qty &gt;= #{qty}
+          AND version = (SELECT version FROM stock WHERE product_id=#{productId} AND warehouse=#{warehouse})
+    </update>
+
+    <update id="deductWithVersion">
+        UPDATE stock SET qty = qty - #{qty}, version = version + 1, updated_at = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND warehouse = #{warehouse}
+          AND qty &gt;= #{qty} AND version = #{version}
+    </update>
+
+    <update id="receiveUpsert">
+        UPDATE stock SET qty = qty + #{qty}, version = version + 1, updated_at = CURRENT_TIMESTAMP
+        WHERE product_id = #{productId} AND warehouse = #{warehouse}
+    </update>
+
+    <insert id="insertStock">
+        INSERT INTO stock(product_id, warehouse, qty, version) VALUES (#{productId}, #{warehouse}, #{qty}, 0)
+    </insert>
+
+    <insert id="insertFlow">
+        INSERT INTO stock_flow(product_id, warehouse, direction, qty, ref_type, ref_id)
+        VALUES (#{productId}, #{warehouse}, #{direction}, #{qty}, #{refType}, #{refId})
+    </insert>
+
+    <select id="selectBelowSafety" resultType="java.util.HashMap">
+        SELECT s.product_id, p.name, s.qty, p.safety_qty
+        FROM stock s JOIN product p ON p.id = s.product_id
+        WHERE s.qty &lt; p.safety_qty
+    </select>
+
+    <select id="selectForSuggest" resultType="java.util.HashMap">
+        SELECT p.id AS product_id, p.name, s.qty, p.safety_qty,
+        COALESCE((SELECT SUM(f.qty) / 30.0 FROM stock_flow f
+          WHERE f.product_id = p.id AND f.warehouse = 'MAIN' AND f.direction = 'OUT'
+          AND f.created_at &gt;= DATE_SUB(NOW(), INTERVAL 30 DAY)), 0) AS daily_avg,
+        COALESCE(DATEDIFF(NOW(), (SELECT MAX(f.created_at) FROM stock_flow f
+          WHERE f.product_id = p.id AND f.warehouse = 'MAIN')), 999) AS last_move_days
+        FROM product p
+        JOIN stock s ON s.product_id = p.id AND s.warehouse = 'MAIN'
+        WHERE p.enabled = 1
+        ORDER BY p.id
+    </select>
+
+    <select id="selectAll" resultType="java.util.HashMap">
+        SELECT s.product_id, p.name, s.warehouse, s.qty, s.version
+        FROM stock s JOIN product p ON p.id=s.product_id
+        ORDER BY s.warehouse, p.name
+    </select>
+</mapper>

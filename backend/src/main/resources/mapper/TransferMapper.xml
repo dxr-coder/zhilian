@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 调拨域：跨仓调拨状态机 -->
+<mapper namespace="com.jxc.mapper.TransferMapper">
+
+    <insert id="insertOrder">
+        INSERT INTO transfer_order(order_no, from_wh, to_wh, status, created_by)
+        VALUES (#{orderNo}, #{fromWh}, #{toWh}, #{status}, #{createdBy})
+    </insert>
+
+    <select id="selectIdByOrderNo" resultType="java.lang.Long">
+        SELECT id FROM transfer_order WHERE order_no=#{orderNo}
+    </select>
+
+    <insert id="insertItem">
+        INSERT INTO transfer_item(order_id, product_id, qty)
+        VALUES (#{orderId}, #{productId}, #{qty})
+    </insert>
+
+    <select id="selectForTransition" resultType="java.util.HashMap">
+        SELECT id, from_wh, to_wh, status FROM transfer_order WHERE order_no=#{orderNo}
+    </select>
+
+    <select id="selectItems" resultType="java.util.HashMap">
+        SELECT product_id, qty FROM transfer_item WHERE order_id=#{orderId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE transfer_order SET status=#{status}, updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT order_no, from_wh, to_wh, status, created_by
+        FROM transfer_order ORDER BY id DESC LIMIT 50
+    </select>
+
+    <select id="selectByOrderNo" resultType="java.util.HashMap">
+        SELECT * FROM transfer_order WHERE order_no=#{orderNo}
+    </select>
+</mapper>

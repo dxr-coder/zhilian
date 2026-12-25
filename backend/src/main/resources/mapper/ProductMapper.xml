@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 商品域：主数据 CRUD · 导入导出 -->
+<mapper namespace="com.jxc.mapper.ProductMapper">
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, sku, name, category, unit_price, cost_price, safety_qty, enabled
+        FROM product ORDER BY id
+    </select>
+
+    <select id="selectById" resultType="java.util.HashMap">
+        SELECT id, sku, name, category, unit_price, cost_price, safety_qty, enabled
+        FROM product WHERE id=#{id}
+    </select>
+
+    <select id="countBySku" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM product WHERE sku=#{sku}
+    </select>
+
+    <insert id="insertProduct">
+        INSERT INTO product(sku, name, category, unit_price, cost_price, safety_qty, enabled)
+        VALUES (#{sku}, #{name}, #{category}, #{unitPrice}, #{costPrice}, #{safetyQty}, 1)
+    </insert>
+
+    <select id="selectIdBySku" resultType="java.lang.Long">
+        SELECT id FROM product WHERE sku=#{sku}
+    </select>
+
+    <insert id="insertStockIfAbsent">
+        INSERT INTO stock(product_id, warehouse, qty, version)
+        SELECT #{productId}, 'MAIN', 0, 0 FROM DUAL
+        WHERE NOT EXISTS (SELECT 1 FROM stock WHERE product_id=#{productId} AND warehouse='MAIN')
+    </insert>
+
+    <update id="updateProduct">
+        UPDATE product SET
+        name=COALESCE(#{name}, name),
+        category=COALESCE(#{category}, category),
+        unit_price=COALESCE(#{unitPrice}, unit_price),
+        cost_price=COALESCE(#{costPrice}, cost_price),
+        safety_qty=COALESCE(#{safetyQty}, safety_qty),
+        enabled=COALESCE(#{enabled}, enabled)
+        WHERE id=#{id}
+    </update>
+
+    <select id="selectForExport" resultType="java.util.HashMap">
+        SELECT sku, name, category, unit_price, cost_price, safety_qty, unit, box_size
+        FROM product WHERE enabled=1 ORDER BY id
+    </select>
+</mapper>

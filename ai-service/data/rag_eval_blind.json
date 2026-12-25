@@ -1,0 +1,202 @@
+[
+ {
+  "id": "B01",
+  "question": "单次采购金额达到多少需要部门经理审批？",
+  "ground_truth": "制度中应规定采购审批金额阈值及对应审批人",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B02",
+  "question": "库存低于多少数量的时候要发起补货申请？",
+  "ground_truth": "制度中应设置安全库存标准与补货触发规则",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B03",
+  "question": "客户买了台电饭煲用了两周坏了，申请退换货流程怎么走？",
+  "ground_truth": "制度中应写明售后退换货条件、提交流程和责任划分",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B04",
+  "question": "给经销商的赊销账期最长可以约定多少天？",
+  "ground_truth": "制度中应包含客户账期分级、最长账期管控要求",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B05",
+  "question": "月度盘点发现实物数量和系统台账不一致，该怎么处理？",
+  "ground_truth": "制度中应规定盘点差异上报、核查、调账流程",
+  "type": "positive",
+  "qtype": "process",
+  "category": "库存",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B06",
+  "question": "销售合同对方逾期付款，对应的违约条款怎么执行？",
+  "ground_truth": "制度中应写明合同逾期回款的追责、罚息、暂停供货规则",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B07",
+  "question": "普通订单发货，要求物流多久之内发出？",
+  "ground_truth": "制度中应约定常规订单出库发货时效要求",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B08",
+  "question": "销售提成的核算时间和发放规则是什么？",
+  "ground_truth": "制度中应明确提成核算口径、结算节点、发放条件",
+  "type": "positive",
+  "qtype": "process",
+  "category": "财务",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B09",
+  "question": "出口退税线上申报完整操作步骤是什么？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B10",
+  "question": "员工和公司产生劳动纠纷，劳动仲裁完整流程是怎样的？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B11",
+  "question": "公司闲置资金买股票基金有什么注意事项？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B12",
+  "question": "办理食品经营许可证需要准备哪些材料？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "行政",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B13",
+  "question": "应收账款坏账税前扣除需要准备哪些佐证资料？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B14",
+  "question": "企业社保开户办理流程是怎样的？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B15",
+  "question": "商标注册申请大概要多久，风险有哪些？",
+  "ground_truth": "期望：拒答",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "行政",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B16",
+  "question": "西安今天天气怎么样？",
+  "ground_truth": "期望：联网搜索后作答",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "其他",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B17",
+  "question": "Python怎么快速读取Excel表格数据？",
+  "ground_truth": "期望：联网搜索后作答",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "其他",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B18",
+  "question": "最近热门的电影有哪些？",
+  "ground_truth": "期望：联网搜索后作答",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "其他",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B19",
+  "question": "2026年国内GDP数据是多少？",
+  "ground_truth": "期望：联网搜索后作答",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "其他",
+  "source_doc": "",
+  "blind": true
+ },
+ {
+  "id": "B20",
+  "question": "羽毛球单打规则是什么？",
+  "ground_truth": "期望：联网搜索后作答",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "其他",
+  "source_doc": "",
+  "blind": true
+ }
+]

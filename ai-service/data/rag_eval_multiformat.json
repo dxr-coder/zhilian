@@ -1,0 +1,12 @@
+[
+  {"id": "M01", "question": "旌德县综合防灾能力建设项目的政府采购项目编号是什么？", "ground_truth": "JDX-CG-GK-2026007", "type": "positive", "qtype": "fact", "category": "采购", "source_doc": "政府采购招标文件示范文本-宣城2026"},
+  {"id": "M02", "question": "安徽省政府采购示范文本（货物类）是哪一年版的？", "ground_truth": "2026年版", "type": "positive", "qtype": "fact", "category": "采购", "source_doc": "政府采购招标文件示范文本-宣城2026"},
+  {"id": "M03", "question": "福州高新区光电产业集聚区赋能中心项目的备案编号和项目编号分别是多少？", "ground_truth": "备案编号CGXM，项目编号[350101]", "type": "positive", "qtype": "fact", "category": "采购", "source_doc": "福建省政府采购招标文件"},
+  {"id": "M04", "question": "郎溪县教育体育局的智能化设备采购项目一共招标了几次？", "ground_truth": "五次", "type": "positive", "qtype": "fact", "category": "采购", "source_doc": "设备采购招标文件-郎溪"},
+  {"id": "M05", "question": "劳动合同书中甲方和乙方分别需要填写哪些身份信息？", "ground_truth": "甲方法定代表人注册地址，乙方性别居民身份证号码出生日期家庭住址", "type": "positive", "qtype": "concept", "category": "人事", "source_doc": "劳动合同模板"},
+  {"id": "M06", "question": "Asset Management Lifecycle Template 是基于什么标准要求编写的？", "ground_truth": "ISO 27001", "type": "positive", "qtype": "fact", "category": "综合", "source_doc": "AssetManagement"},
+  {"id": "M07", "question": "水晶泳池销售表中所有销售金额的总计（Grand Total）是多少？", "ground_truth": "17110.6", "type": "positive", "qtype": "fact", "category": "销售", "source_doc": "水晶泳池销售表"},
+  {"id": "M08", "question": "水晶泳池销售表的佣金规则是什么？50美元以下和以上分别抽成多少？", "ground_truth": "50美元以下10%，50美元以上20%", "type": "positive", "qtype": "fact", "category": "销售", "source_doc": "水晶泳池销售表"},
+  {"id": "M09", "question": "CarInventory表中谁的累计里程（Sum of Miles）最高？是多少？", "ground_truth": "Smith 305432.4", "type": "positive", "qtype": "fact", "category": "库存", "source_doc": "CarInventory"},
+  {"id": "M10", "question": "库存更新模板（Inventory）中包含哪些与商品价格相关的列？", "ground_truth": "Price、Commission、Discount、Discount Start Date、Discount End Date", "type": "positive", "qtype": "concept", "category": "库存", "source_doc": "库存更新模板"}
+]

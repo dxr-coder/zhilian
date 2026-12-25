@@ -1,0 +1,54 @@
+# B3 模型版本评测门禁：mimo 模型静默换代的防线。
+# 按约定 LLM 评测只手动跑（token 预算）——仅 workflow_dispatch 手动触发，不进常规 CI。
+# 跑 rag_eval --smoke（12 抽样问：检索+行为层），分数低于阈值 → job 失败报警。
+name: Eval Gate (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: 并发数
+        default: "4"
+      min_hit5:
+        description: Hit@5 下限（低于即失败）
+        default: "0.9"
+      min_refuse:
+        description: 拒答率下限
+        default: "0.9"
+
+jobs:
+  smoke-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache HuggingFace bge model
+        uses: actions/cache@v4
+        with:
+          path: ~/huggingface_cache
+          key: hf-bge-m3-reranker-v2-m3
+      - name: Install deps
+        run: |
+          python -m pip install -U pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r ai-service/requirements.txt pytest pymilvus jieba
+      - name: Run smoke eval (12 questions, real LLM)
+        working-directory: .
+        env:
+          XIAOMI_API_KEY: ${{ secrets.XIAOMI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          HF_HOME: ~/huggingface_cache
+        run: |
+          python scripts/rag_eval.py --smoke --workers ${{ inputs.workers }} --skip-ragas \
+            | tee smoke_out.txt
+          HIT5=$(python -c "import json;print(json.load(open('ai-service/data/rag_eval_result.json'))['report']['hit5'])")
+          REFUSE=$(python -c "import json;print(json.load(open('ai-service/data/rag_eval_result.json'))['report']['refuse_rate'])")
+          echo "hit5=$HIT5 refuse=$REFUSE"
+          python -c "
+          hit5=float('$HIT5'); refuse=float('$REFUSE')
+          assert hit5 >= float('${{ inputs.min_hit5 }}'), f'Hit@5 {hit5} 低于门禁'
+          assert refuse >= float('${{ inputs.min_refuse }}'), f'refuse {refuse} 低于门禁'
+          print('EVAL GATE PASS')
+          "

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 审计：哈希链写入 · FOR UPDATE 锁末行 · 模糊查询 -->
+<mapper namespace="com.jxc.mapper.AuditMapper">
+
+    <select id="selectLastRowHash" resultType="java.util.HashMap">
+        SELECT row_hash FROM audit_log ORDER BY id DESC LIMIT 1 FOR UPDATE
+    </select>
+
+    <insert id="insertWithChain">
+        INSERT INTO audit_log(actor, action, target_type, target_id, before_val, after_val,
+        prev_hash, row_hash)
+        VALUES (#{actor}, #{action}, #{targetType}, #{targetId}, #{beforeVal}, #{afterVal},
+        #{prevHash}, #{rowHash})
+    </insert>
+
+    <insert id="insertLegacy">
+        INSERT INTO audit_log(actor, action, target_type, target_id, before_val, after_val)
+        VALUES (#{actor}, #{action}, #{targetType}, #{targetId}, #{beforeVal}, #{afterVal})
+    </insert>
+
+    <select id="selectChainRows" resultType="java.util.HashMap">
+        SELECT id, actor, action, target_type, target_id, before_val, after_val,
+        prev_hash, row_hash FROM audit_log ORDER BY id ASC
+    </select>
+
+    <select id="selectRecent" resultType="java.util.HashMap">
+        SELECT * FROM audit_log ORDER BY id DESC LIMIT #{limit}
+    </select>
+
+    <select id="selectFiltered" resultType="java.util.HashMap">
+        SELECT * FROM audit_log
+        <where>
+            <if test="actorLike != null and actorLike != ''">actor LIKE #{actorLike}</if>
+            <if test="actionLike != null and actionLike != ''">
+                <if test="actorLike != null and actorLike != ''">AND </if>
+                action LIKE #{actionLike}
+            </if>
+        </where>
+        ORDER BY id DESC LIMIT #{limit}
+    </select>
+</mapper>

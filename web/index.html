@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<!--
+  功能：进销存智能中台 · P6 前端（JWT 登录 + 问数/库存/出库/审批/财务/审计）
+  数据流向：fetch Java :8081（Authorization: Bearer）→ 问数走 /api/ai/nl2query 代理 → Python
+  数据形状：登录 {code,data:{token,username,role}}；业务 {code,msg,data}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>进销存智能中台 · P6</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Microsoft YaHei", sans-serif; background: #f5f6f8; color: #1a1a1a; }
+    header { background: #111; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header h1 { font-size: 18px; font-weight: 600; }
+    header span { opacity: .6; font-size: 12px; }
+    .auth { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+    .auth input { padding: 6px 8px; border-radius: 4px; border: none; font-size: 13px; }
+    .auth button { padding: 6px 12px; border: none; border-radius: 4px; background: #22c55e; color: #fff; cursor: pointer; }
+    .auth .role { background: #333; padding: 4px 8px; border-radius: 4px; }
+    main { max-width: 1080px; margin: 20px auto; padding: 0 16px; display: grid; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 16px; }
+    .card h2 { font-size: 15px; margin-bottom: 10px; border-left: 4px solid #111; padding-left: 8px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, button, select, textarea { padding: 9px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+    input { flex: 1; min-width: 100px; }
+    button { background: #111; color: #fff; border: none; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: wait; }
+    button.ghost { background: #fff; color: #111; border: 1px solid #111; }
+    button.warn { background: #b45309; }
+    pre { background: #0f172a; color: #a5f3fc; padding: 12px; border-radius: 6px; font-size: 12px; overflow: auto; max-height: 220px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border: 1px solid #e5e5e5; padding: 6px 8px; text-align: left; }
+    th { background: #fafafa; }
+    .answer { background: #ecfdf5; border: 1px solid #86efac; padding: 10px; border-radius: 6px; margin-top: 8px; font-size: 14px; }
+    .err { background: #fef2f2; border: 1px solid #fca5a5; padding: 10px; border-radius: 6px; margin-top: 8px; }
+    .muted { color: #888; font-size: 12px; margin-top: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>进销存智能中台 <span>P6 · JWT + 审批 + 财务 + 问数 + RAG</span></h1>
+  <div class="auth" id="authBox">
+    <input id="username" placeholder="admin" style="width:90px" />
+    <input id="password" type="password" placeholder="密码" style="width:90px" />
+    <button onclick="login()">登录</button>
+    <span class="role" id="roleTag" hidden></span>
+    <button class="ghost" id="logoutBtn" onclick="logout()" hidden>退出</button>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2>智能体入口（ReAct 多工具 Agent）</h2>
+    <div class="row">
+      <input id="agq" placeholder="试试：上月毛利多少 / 采购超多少要审批 / 生成补货建议" />
+      <button id="agask" onclick="askAgent()">让 Agent 决策</button>
+    </div>
+    <div id="agAns"></div>
+    <div class="muted">ReAct：Thought→选工具(nl2query/knowledge/ocr/suggest)→Observation→再决策/FINISH；LLM 挂了规则兜底</div>
+  </section>
+
+  <section class="card">
+    <h2>经营问数（AI · LangGraph）</h2>
+    <div class="row">
+      <input id="q" placeholder="试试：上月毛利多少 / 本月销售额 / 今天卖了多少" />
+      <button id="ask" onclick="ask()">问一下</button>
+    </div>
+    <div id="ans"></div>
+    <div class="muted">链路：登录 → Java 代理（下发 JWT 角色）→ Python LangGraph 问数 → 返回</div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>库存（乐观锁）</h2>
+      <div class="row"><button class="ghost" onclick="loadStock()">刷新库存</button></div>
+      <div id="stock"></div>
+      <div class="muted">SKU-001 电饭煲 · 初始 100</div>
+    </section>
+
+    <section class="card">
+      <h2>销售出库演示</h2>
+      <div class="row">
+        <input id="sq" type="number" value="30" min="1" />
+        <button id="ship" onclick="ship()">下单并出库</button>
+      </div>
+      <div id="sale"></div>
+      <div class="muted">operator+；出库自动挂应收；库存不足/冲突 409</div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>采购 + 金额审批</h2>
+      <div class="row">
+        <input id="poAmt" type="number" value="18000" min="1" placeholder="总金额" />
+        <button onclick="createBigPo()">建大额采购单</button>
+        <button class="warn" onclick="approveLastPo()">admin 审批通过</button>
+        <button onclick="orderLastPo()">再下采购</button>
+      </div>
+      <div id="poOut"></div>
+      <div class="muted">阈值 5000：未审批 ORDERED → 409；审批人=JWT ADMIN</div>
+    </section>
+
+    <section class="card">
+      <h2>财务 · 应收回款</h2>
+      <div class="row">
+        <button class="ghost" onclick="loadFinance()">刷新应收</button>
+        <button class="ghost" onclick="payAll()">全额收款演示</button>
+      </div>
+      <div id="finOut"></div>
+      <div id="finSum"></div>
+    </section>
+  </div>
+
+  <!-- 知识库 RAG -->
+  <section class="card">
+    <h2>制度知识库（RAG）</h2>
+    <div class="row">
+      <input id="kq" placeholder="试试：安全库存低于多少要补货 / 采购超过多少要审批 / 毛利怎么算" />
+      <button id="kask" onclick="askKb()">问制度</button>
+      <button class="ghost" onclick="loadKbDocs()">文档列表</button>
+    </div>
+    <div id="kbAns"></div>
+    <div id="kbDocs" class="muted" style="margin-top:8px"></div>
+    <div class="muted">链路：Java 知识库 → 发布即 bge 向量化入 Chroma → LangGraph 检索/打分/生成/幻觉校验</div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>单据 OCR 预填（AI）</h2>
+      <textarea id="ocrText" rows="4" style="width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;font-size:13px">发票号: 04412
+供应商: 美的集团
+金额: 18000.00
+日期: 2026-11-20
+税号: 91440300MA51234</textarea>
+      <div class="row" style="margin-top:8px"><button onclick="doOcr()">抽取字段</button></div>
+      <div id="ocrOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>库存建议（AI）</h2>
+      <div class="row"><button class="ghost" onclick="doSuggest()">扫描并生成建议</button></div>
+      <div id="sugOut"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>经营看板</h2>
+    <div class="row">
+      <button class="ghost" onclick="dash()">刷新看板</button>
+      <button class="ghost" onclick="askDash('上月毛利多少')">问：上月毛利</button>
+      <button class="ghost" onclick="askDash('本月销售额')">问：本月销售额</button>
+    </div>
+    <div id="dashOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>审计日志</h2>
+    <div class="row"><button class="ghost" onclick="loadAudit()">刷新审计</button></div>
+    <div id="audit"></div>
+  </section>
+</main>
+
+<script>
+const BASE = "http://localhost:8081";
+let TOKEN = localStorage.getItem("jxc_token") || "";
+let ROLE = localStorage.getItem("jxc_role") || "";
+let LAST_PO = localStorage.getItem("jxc_last_po") || "";
+let LAST_SO = localStorage.getItem("jxc_last_so") || "";
+
+function authHeaders(extra = {}) {
+  const h = { "Content-Type": "application/json", ...extra };
+  if (TOKEN) h["Authorization"] = "Bearer " + TOKEN;
+  return h;
+}
+
+async function api(path, method = "GET", body) {
+  const res = await fetch(BASE + path, {
+    method,
+    headers: authHeaders(),
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let r;
+  try { r = await res.json(); } catch { r = { code: res.status, msg: "HTTP " + res.status }; }
+  if (res.status === 401 && path !== "/api/auth/login") {
+    showAuth(false);
+    r.msg = (r.msg || "请先登录") + "（401）";
+  }
+  return r;
+}
+
+function showAuth(loggedIn) {
+  const tag = document.getElementById("roleTag");
+  const out = document.getElementById("logoutBtn");
+  if (loggedIn) {
+    tag.hidden = false;
+    tag.textContent = `${localStorage.getItem("jxc_user")} · ${ROLE}`;
+    out.hidden = false;
+    document.getElementById("username").parentElement.querySelectorAll("input,button:not(#logoutBtn)")
+      .forEach(el => { if (el.id !== "logoutBtn") el.style.display = "none"; });
+  } else {
+    tag.hidden = true;
+    out.hidden = true;
+    document.querySelectorAll(".auth input, .auth button:not(#logoutBtn)").forEach(el => el.style.display = "");
+  }
+}
+
+async function login() {
+  const username = document.getElementById("username").value.trim() || "admin";
+  const password = document.getElementById("password").value || "admin123";
+  const r = await api("/api/auth/login", "POST", { username, password });
+  if (r.code !== 0) {
+    alert(r.msg || "登录失败");
+    return;
+  }
+  TOKEN = r.data.token;
+  ROLE = r.data.role;
+  localStorage.setItem("jxc_token", TOKEN);
+  localStorage.setItem("jxc_role", ROLE);
+  localStorage.setItem("jxc_user", r.data.username);
+  showAuth(true);
+  loadStock(); loadAudit(); loadFinance();
+}
+
+function logout() {
+  TOKEN = ""; ROLE = "";
+  localStorage.removeItem("jxc_token");
+  localStorage.removeItem("jxc_role");
+  localStorage.removeItem("jxc_user");
+  showAuth(false);
+}
+
+async function ask() {
+  const q = document.getElementById("q").value.trim();
+  if (!q) return;
+  const btn = document.getElementById("ask");
+  btn.disabled = true; btn.textContent = "查询中…";
+  const box = document.getElementById("ans");
+  try {
+    const r = await api("/api/ai/nl2query", "POST", { question: q });
+    if (r.code !== 0) {
+      box.innerHTML = `<div class="err">失败：${r.msg}</div>`;
+      return;
+    }
+    const d = r.data;
+    let html = `<div class="answer"><b>${d.answer}</b></div>`;
+    if (d.sql) html += `<pre>${d.sql}</pre>`;
+    if (d.rows && d.rows.length) {
+      html += "<table><tr><th>维度</th><th>值</th></tr>";
+      for (const row of d.rows) html += `<tr><td>${row.dim ?? "-"}</td><td>${row.value}</td></tr>`;
+      html += "</table>";
+    }
+    html += `<div class="muted">status=${d.status} · ${d.elapsed_ms}ms · trace=${(d.trace||[]).join("→")}</div>`;
+    box.innerHTML = html;
+  } catch (e) {
+    box.innerHTML = `<div class="err">${e}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "问一下";
+  }
+}
+
+async function askAgent() {
+  const q = document.getElementById("agq").value.trim();
+  if (!q) return;
+  const btn = document.getElementById("agask");
+  btn.disabled = true; btn.textContent = "Agent 思考中…";
+  const box = document.getElementById("agAns");
+  try {
+    const r = await api("/api/ai/agent/ask", "POST", { question: q });
+    if (r.code !== 0) {
+      box.innerHTML = `<div class="err">失败：${r.msg}</div>`;
+      return;
+    }
+    const d = r.data;
+    let html = `<div class="${d.status === "ok" ? "answer" : "err"}"><b>${d.answer || "-"}</b></div>`;
+    if (d.steps && d.steps.length) {
+      html += "<table><tr><th>#</th><th>Thought</th><th>工具</th><th>结果摘要</th></tr>";
+      d.steps.forEach((st, i) => {
+        const obs = JSON.stringify(st.observation || {}).slice(0, 80);
+        html += `<tr><td>${i + 1}</td><td>${st.thought || "-"}</td><td>${st.action}</td><td>${obs}…</td></tr>`;
+      });
+      html += "</table>";
+    }
+    html += `<div class="muted">tools=[${(d.tools_used || []).join(",")}] · rounds=${d.rounds} · ${d.elapsed_ms}ms · trace=${(d.trace || []).join("→")}</div>`;
+    box.innerHTML = html;
+  } catch (e) {
+    box.innerHTML = `<div class="err">${e}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "让 Agent 决策";
+  }
+}
+
+async function loadStock() {
+  const r = await api("/api/stock/1");
+  if (r.code !== 0) { document.getElementById("stock").innerHTML = `<div class="err">${r.msg}</div>`; return; }
+  const d = r.data;
+  document.getElementById("stock").innerHTML =
+    `<table><tr><th>SKU</th><th>数量</th><th>版本</th></tr>
+     <tr><td>SKU-001</td><td><b>${d.qty}</b></td><td>${d.version}</td></tr></table>`;
+}
+
+async function ship() {
+  const qty = parseInt(document.getElementById("sq").value || "30", 10);
+  const box = document.getElementById("sale");
+  try {
+    const c = await api("/api/sale", "POST", {
+      customer: "前端演示",
+      items: [{ productId: 1, qty, price: 299.0 }],
+    });
+    if (c.code !== 0) { box.innerHTML = `<div class="err">${c.msg}</div>`; return; }
+    const no = c.data.orderNo;
+    LAST_SO = no; localStorage.setItem("jxc_last_so", no);
+    await api(`/api/sale/${no}/transition`, "POST", { to: "APPROVED" });
+    const s = await api(`/api/sale/${no}/transition`, "POST", { to: "SHIPPED" });
+    if (s.code !== 0) {
+      box.innerHTML = `<div class="err">${no} 出库失败：${s.msg}</div>`;
+    } else {
+      box.innerHTML = `<div class="answer">${no} 已出库，扣减 ${qty}，已挂应收</div>`;
+    }
+    loadStock(); loadAudit(); loadFinance();
+  } catch (e) {
+    box.innerHTML = `<div class="err">${e}</div>`;
+  }
+}
+
+async function createBigPo() {
+  const amt = parseFloat(document.getElementById("poAmt").value || "18000");
+  const qty = Math.max(1, Math.round(amt / 180));
+  const box = document.getElementById("poOut");
+  const r = await api("/api/purchase", "POST", {
+    supplier: "审批演示供应商",
+    items: [{ productId: 1, qty, price: 180 }],
+  });
+  if (r.code !== 0) { box.innerHTML = `<div class="err">${r.msg}</div>`; return; }
+  LAST_PO = r.data.orderNo; localStorage.setItem("jxc_last_po", LAST_PO);
+  box.innerHTML = `<div class="answer">创建 ${LAST_PO} 总额≈${r.data.totalAmt} · needApproval=${r.data.needApproval}</div>
+    <div class="muted">下一步：点「再下采购」应 409；先「admin 审批通过」再下</div>`;
+  loadAudit();
+}
+
+async function approveLastPo() {
+  if (!LAST_PO) { alert("先建大额采购单"); return; }
+  const box = document.getElementById("poOut");
+  const r = await api(`/api/approval/PURCHASE/${LAST_PO}/approve`, "POST", { comment: "demo-ok" });
+  box.innerHTML = r.code === 0
+    ? `<div class="answer">审批通过：${LAST_PO} by ${r.data.approver}</div>`
+    : `<div class="err">${r.msg}</div>`;
+  loadAudit();
+}
+
+async function orderLastPo() {
+  if (!LAST_PO) { alert("先建采购单"); return; }
+  const box = document.getElementById("poOut");
+  const r = await api(`/api/purchase/${LAST_PO}/transition`, "POST", { to: "ORDERED" });
+  box.innerHTML += r.code === 0
+    ? `<div class="answer">${LAST_PO} → ORDERED 成功</div>`
+    : `<div class="err">下采购失败（预期未审批时 409）：${r.msg}</div>`;
+  loadAudit();
+}
+
+async function loadFinance() {
+  const box = document.getElementById("finOut");
+  const sumBox = document.getElementById("finSum");
+  const r = await api("/api/finance/receivable");
+  if (r.code !== 0) { box.innerHTML = `<div class="err">${r.msg}</div>`; return; }
+  const rows = r.data || [];
+  box.innerHTML = rows.length
+    ? `<table><tr><th>销售单</th><th>客户</th><th>应收</th><th>已收</th><th>状态</th></tr>` +
+      rows.map(x => `<tr><td>${x.sale_order_no}</td><td>${x.customer}</td><td>${x.total_amt}</td><td>${x.paid_amt}</td><td>${x.status}</td></tr>`).join("") +
+      `</table>`
+    : `<div class="muted">暂无应收（先出库一笔）</div>`;
+  const s = await api("/api/finance/summary");
+  if (s.code === 0) {
+    sumBox.innerHTML = `<div class="muted">总应收 ${s.data.total_receivable} · 已收 ${s.data.total_paid} · 回款率 ${s.data.recovery_rate}</div>`;
+  }
+}
+
+async function payAll() {
+  if (!LAST_SO) { alert("先出库一笔生成应收"); return; }
+  // 取剩余全额：简单演示——先读列表再付剩余
+  const r = await api("/api/finance/receivable");
+  const row = (r.data || []).find(x => x.sale_order_no === LAST_SO);
+  if (!row) { alert("该销售单无应收"); return; }
+  const left = Number(row.total_amt) - Number(row.paid_amt);
+  if (left <= 0) { alert("已收完"); return; }
+  const p = await api(`/api/finance/receivable/${LAST_SO}/pay`, "POST", { amount: left, method: "TRANSFER" });
+  alert(p.code === 0 ? `收款成功 status=${p.data.status}` : p.msg);
+  loadFinance(); loadAudit();
+}
+
+async function loadAudit() {
+  const r = await api("/api/audit?limit=8");
+  if (r.code !== 0) { document.getElementById("audit").innerHTML = `<div class="err">${r.msg}</div>`; return; }
+  const rows = r.data || [];
+  let html = "<table><tr><th>动作</th><th>对象</th><th>前</th><th>后</th></tr>";
+  for (const a of rows) {
+    html += `<tr><td>${a.action}</td><td>${a.target_id}</td><td>${a.before_val ?? "-"}</td><td>${a.after_val ?? "-"}</td></tr>`;
+  }
+  html += "</table>";
+  document.getElementById("audit").innerHTML = html;
+}
+
+async function doOcr() {
+  const raw = document.getElementById("ocrText").value;
+  const r = await fetch(BASE + "/api/ai/ocr", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ raw_text: raw, target: "purchase" }),
+  }).then(x => x.json());
+  const f = r.fields || {};
+  const rows = Object.entries(f).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+  document.getElementById("ocrOut").innerHTML =
+    `<div class="${r.required_ok ? "answer" : "err"}">confidence=${r.confidence} · ${r.error || "必填齐全，可预填采购单"}</div>` +
+    `<table><tr><th>字段</th><th>值</th></tr>${rows}</table>`;
+}
+
+async function doSuggest() {
+  const r = await fetch(BASE + "/api/ai/suggest", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({}),
+  }).then(x => x.json());
+  const list = r.suggestions || [];
+  if (!list.length) { document.getElementById("sugOut").innerHTML = `<div class="muted">无建议</div>`; return; }
+  const rows = list.map(s =>
+    `<tr><td>${s.type}</td><td>${s.name}</td><td>${s.priority}</td><td>${s.reason}</td></tr>`).join("");
+  document.getElementById("sugOut").innerHTML =
+    `<table><tr><th>类型</th><th>商品</th><th>优先级</th><th>原因</th></tr>${rows}</table>`;
+}
+
+async function askKb() {
+  const q = document.getElementById("kq").value.trim();
+  if (!q) return;
+  const btn = document.getElementById("kask");
+  btn.disabled = true;
+  btn.textContent = "检索中…";
+  const box = document.getElementById("kbAns");
+  try {
+    const r = await api("/api/ai/knowledge/ask", "POST", { question: q });
+    if (r.code !== 0) {
+      box.innerHTML = `<div class="err">失败：${r.msg}</div>`;
+      return;
+    }
+    const d = r.data;
+    let html = `<div class="${d.status === "ok" ? "answer" : "err"}"><b>${d.answer || "-"}</b></div>`;
+    if (d.sources && d.sources.length) {
+      html += "<table><tr><th>来源</th><th>分类</th><th>得分</th></tr>";
+      for (const s of d.sources) {
+        html += `<tr><td>${s.title}</td><td>${s.category || "-"}</td><td>${s.score}</td></tr>`;
+      }
+      html += "</table>";
+    }
+    html += `<div class="muted">status=${d.status} · ${d.elapsed_ms}ms · trace=${(d.trace || []).join("→")}</div>`;
+    box.innerHTML = html;
+  } catch (e) {
+    box.innerHTML = `<div class="err">${e}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "问制度";
+  }
+}
+
+async function loadKbDocs() {
+  const r = await api("/api/knowledge");
+  const rows = r.data || [];
+  if (!rows.length) {
+    document.getElementById("kbDocs").textContent = "暂无文档";
+    return;
+  }
+  let html = "<table><tr><th>ID</th><th>标题</th><th>分类</th><th>状态</th></tr>";
+  for (const k of rows) {
+    html += `<tr><td>${k.id}</td><td>${k.title}</td><td>${k.category}</td><td>${k.status}</td></tr>`;
+  }
+  html += "</table>";
+  document.getElementById("kbDocs").innerHTML = html;
+}
+
+async function askDash(q) {
+  document.getElementById("q").value = q;
+  ask();
+}
+
+async function dash() {
+  const st = await api("/api/stock/1");
+  const sug = await fetch(BASE + "/api/ai/suggest", { method: "POST", headers: authHeaders(), body: "{}" }).then(x => x.json()).catch(() => ({ suggestions: [] }));
+  const audit = await api("/api/audit?limit=3");
+  const fin = await api("/api/finance/summary");
+  const d = st.data || {}, sg = sug.suggestions || [], au = audit.data || [];
+  const f = fin.data || {};
+  document.getElementById("dashOut").innerHTML = `
+    <table>
+      <tr><th>SKU-001 库存</th><th>版本</th><th>建议</th><th>回款率</th><th>最近审计</th></tr>
+      <tr><td>${d.qty ?? "-"}</td><td>${d.version ?? "-"}</td><td>${sg.length}</td>
+          <td>${f.recovery_rate ?? "-"}</td>
+          <td>${au[0] ? au[0].action + " " + au[0].target_id : "-"}</td></tr>
+    </table>`;
+}
+
+// 自动恢复登录态
+if (TOKEN) {
+  api("/api/auth/me").then(r => {
+    if (r.code === 0) { ROLE = r.data.role; showAuth(true); }
+    else logout();
+  });
+}
+loadStock();
+loadAudit();
+</script>
+</body>
+</html>

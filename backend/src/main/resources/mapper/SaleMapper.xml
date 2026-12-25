@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 销售域：开单 · 状态机 · 促销联动 · 配送 -->
+<mapper namespace="com.jxc.mapper.SaleMapper">
+
+    <insert id="insertOrder">
+        INSERT INTO sale_order(order_no, customer, status, total_amt, created_by, store_id)
+        VALUES (#{orderNo}, #{customer}, #{status}, #{total}, #{createdBy}, #{storeId})
+    </insert>
+
+    <select id="selectIdByOrderNo" resultType="java.lang.Long">
+        SELECT id FROM sale_order WHERE order_no=#{orderNo}
+    </select>
+
+    <insert id="insertItem">
+        INSERT INTO sale_order_item(order_id, product_id, qty, price)
+        VALUES (#{orderId}, #{productId}, #{qty}, #{price})
+    </insert>
+
+    <insert id="insertGiftItem">
+        INSERT INTO sale_order_item(order_id, product_id, qty, price)
+        VALUES (#{orderId}, #{productId}, #{qty}, 0)
+    </insert>
+
+    <select id="selectForTransition" resultType="java.util.HashMap">
+        SELECT id, status, customer, total_amt FROM sale_order WHERE order_no=#{orderNo}
+    </select>
+
+    <select id="selectItems" resultType="java.util.HashMap">
+        SELECT product_id, qty FROM sale_order_item WHERE order_id=#{orderId}
+    </select>
+
+    <select id="selectActivePromos" resultType="java.util.HashMap">
+        SELECT id, name, promo_type, threshold_amt, off_amt, gift_product_id, gift_qty
+        FROM promo WHERE status='ACTIVE'
+        AND (start_at IS NULL OR start_at&lt;=CURDATE())
+        AND (end_at IS NULL OR end_at&gt;=CURDATE())
+    </select>
+
+    <update id="updateDiscount">
+        UPDATE sale_order SET discount=#{discount} WHERE id=#{id}
+    </update>
+
+    <select id="countDelivery" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM delivery WHERE sale_order_no=#{saleOrderNo}
+    </select>
+
+    <insert id="insertDelivery">
+        INSERT INTO delivery(delivery_no, sale_order_no, carrier, status, shipped_at)
+        VALUES (#{deliveryNo}, #{saleOrderNo}, '自配', 'PICKED', CURRENT_TIMESTAMP)
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE sale_order SET status=#{status}, updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectFirstItem" resultType="java.util.HashMap">
+        SELECT product_id FROM sale_order_item WHERE order_id=#{orderId} ORDER BY id LIMIT 1
+    </select>
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, order_no, customer, status, total_amt, store_id FROM sale_order
+        <where>
+            <if test="storeId != null">store_id = #{storeId}</if>
+        </where>
+        ORDER BY id DESC LIMIT 50
+    </select>
+</mapper>

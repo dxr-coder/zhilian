@@ -1,0 +1,91 @@
+# 功能：一键起整套系统——MySQL8 + Redis7 + AI(Python) + Backend(Java) + Web(nginx)
+# 启动顺序：mysql/redis 健康 → ai 健康（bge 加载+接收语料索引）→ backend（推索引给 ai）→ web
+# 用法：docker compose up --build    访问 http://localhost:8080
+# 密钥：XIAOMI_API_KEY / TAVILY_API_KEY 从宿主环境或 ai-service/.env 注入（不进镜像）
+name: jinxiaocun
+
+services:
+  mysql:
+    image: docker.m.daocloud.io/library/mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: jxc
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
+  redis:
+    image: docker.m.daocloud.io/library/redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  ai:
+    build: ./ai-service
+    environment:
+      JAVA_BASE_URL: http://backend:8081
+      JAVA_SERVICE_TOKEN: jxc-s2s-ai-read-2026
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    env_file:
+      - path: ./ai-service/.env
+        required: false
+    volumes:
+      - ai-data:/app/data   # Milvus/Chroma 索引持久化（重启不用重推）
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 30
+      start_period: 90s    # 首次要加载 bge 模型
+
+  backend:
+    build: ./backend
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: jxc
+      MYSQL_USER: root
+      MYSQL_PASSWORD: "123456"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      AI_BASE_URL: http://ai:8000
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai:
+        condition: service_healthy   # 启动即向 AI 推 51 篇语料索引，AI 必须先就绪
+    ports:
+      - "8081:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8081'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  web:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql-data:
+  ai-data:

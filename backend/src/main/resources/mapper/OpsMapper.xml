@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 运营域：低库存预警 · 待办看板（后续批次补充） -->
+<mapper namespace="com.jxc.mapper.OpsMapper">
+
+    <select id="selectLowStock" resultType="java.util.HashMap">
+        SELECT p.name, s.qty, p.safety_qty FROM stock s
+        JOIN product p ON p.id=s.product_id
+        WHERE s.product_id=#{productId} AND s.warehouse='MAIN' AND s.qty &lt; p.safety_qty
+    </select>
+
+    <update id="insertNotification">
+        INSERT INTO notification(ntype, title, content, target_url)
+        VALUES (#{ntype}, #{title}, #{content}, #{targetUrl})
+    </update>
+
+    <select id="selectAbcRows" resultType="java.util.HashMap">
+        SELECT p.sku, p.name, s.qty, p.cost_price,
+        (s.qty * p.cost_price) AS value
+        FROM stock s JOIN product p ON p.id=s.product_id
+        WHERE s.qty &gt; 0 AND p.enabled=1 ORDER BY value DESC
+    </select>
+
+    <select id="selectSlowMoving" resultType="java.util.HashMap">
+        SELECT p.sku, p.name, s.qty, p.cost_price,
+        (s.qty * p.cost_price) AS value,
+        COALESCE(MAX(f.created_at), p.created_at) AS last_move
+        FROM stock s JOIN product p ON p.id=s.product_id
+        LEFT JOIN stock_flow f ON f.product_id=p.id
+        WHERE s.qty &gt; 0 AND p.enabled=1
+        GROUP BY p.id, p.sku, p.name, s.qty, p.cost_price, p.created_at
+        HAVING COALESCE(MAX(f.created_at), p.created_at) &lt; DATE_SUB(CURDATE(), INTERVAL 90 DAY)
+        ORDER BY value DESC LIMIT 50
+    </select>
+
+    <select id="selectTarget" resultType="java.util.HashMap">
+        SELECT target_amt FROM sales_target WHERE period=#{period} AND store_id IS NULL
+    </select>
+
+    <select id="selectActual" resultType="java.util.HashMap">
+        SELECT COALESCE(SUM(total_amt),0) AS actual FROM sale_order
+        WHERE status IN ('SHIPPED','COMPLETED') AND DATE_FORMAT(created_at,'%Y-%m')=#{period}
+    </select>
+
+    <select id="countTarget" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM sales_target WHERE period=#{period} AND store_id IS NULL
+    </select>
+
+    <update id="updateTarget">
+        UPDATE sales_target SET target_amt=#{amt} WHERE period=#{period} AND store_id IS NULL
+    </update>
+
+    <insert id="insertTarget">
+        INSERT INTO sales_target(period, store_id, target_amt) VALUES (#{period}, NULL, #{amt})
+    </insert>
+
+    <select id="selectCommissionActual" resultType="java.util.HashMap">
+        SELECT COALESCE(SUM(total_amt - discount),0) AS actual FROM sale_order
+        WHERE status IN ('SHIPPED','COMPLETED') AND DATE_FORMAT(created_at,'%Y-%m')=#{period}
+    </select>
+
+    <select id="selectCommissionTiers" resultType="java.util.HashMap">
+        SELECT min_achv, rate, note FROM commission_rule ORDER BY min_achv
+    </select>
+
+    <select id="countCommissionRule" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM commission_rule WHERE min_achv=#{minAchv}
+    </select>
+
+    <update id="updateCommissionRule">
+        UPDATE commission_rule SET rate=#{rate}, note=#{note} WHERE min_achv=#{minAchv}
+    </update>
+
+    <insert id="insertCommissionRule">
+        INSERT INTO commission_rule(min_achv, rate, note) VALUES (#{minAchv}, #{rate}, #{note})
+    </insert>
+
+    <select id="countPendingApproval" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM purchase_order WHERE status='DRAFT'
+    </select>
+
+    <select id="countOverdueAr" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM receivable WHERE status&lt;&gt;'PAID'
+          AND due_date IS NOT NULL AND due_date &lt; CURDATE()
+    </select>
+
+    <select id="countLowStock" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM stock s JOIN product p ON p.id=s.product_id
+        WHERE s.qty &lt; p.safety_qty AND p.enabled=1
+    </select>
+
+    <select id="countWarrantyOpen" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM warranty_ticket WHERE status IN ('OPEN','PROCESSING')
+    </select>
+
+    <select id="countStocktakeDraft" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM stocktake WHERE status='DRAFT'
+    </select>
+
+    <select id="countPayDue7d" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM payable WHERE status&lt;&gt;'PAID'
+          AND due_date &lt;= DATE_ADD(CURDATE(), INTERVAL 7 DAY)
+    </select>
+
+    <select id="selectNotifications" resultType="java.util.HashMap">
+        SELECT id, ntype, title, content, target_url, is_read, created_at
+        FROM notification ORDER BY id DESC LIMIT 20
+    </select>
+
+    <update id="markNotificationRead">
+        UPDATE notification SET is_read=1 WHERE id=#{id}
+    </update>
+</mapper>

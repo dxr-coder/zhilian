@@ -1,0 +1,32 @@
+# secrets & env
+.env
+ai-service/.env
+**/.env.local
+
+# java
+backend/target/
+backend/logs/
+*.log
+*.log.gz
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+ai-service/data/chroma/
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# ide
+.idea/
+*.iml
+.DS_Store
+
+# backups (含数据库导出，勿入库)
+backups/
+
+# ai-service 运行数据
+ai-service/data/milvus/
+ai-service/data/chroma/

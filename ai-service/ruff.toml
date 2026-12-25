@@ -1,0 +1,23 @@
+# C3 lint 强制：ruff（Python）
+# 用法：ruff check app tests scripts --fix   /  CI 里 ruff check 不带 --fix 即拦截
+line-length = 120
+target-version = "py312"
+src = ["app"]
+
+[lint]
+# E=pyflakes风格 F=未用/未定义 I=import排序 UP=现代语法 B=常见bug
+# 第一轮先开核心集，避免一次性把历史代码淹死；后续可扩 ANN/D
+select = ["E", "F", "I", "UP", "B"]
+ignore = [
+    "E501",   # 行长交给 line-length + 个别人工判断
+    "B008",   # FastAPI Depends 默认参数惯用法
+]
+
+[lint.per-file-ignores]
+# 测试里常见未用导入/裸 except，宽松
+"tests/**" = ["B", "F401"]
+# 生成器脚本一次性风格
+"scripts/**" = ["E", "F", "I", "UP", "B"]
+# 分段导入是刻意设计（模型类定义在前、处理器在后；MDC 注册在中间）
+"app/api/routes.py" = ["E402"]
+"app/main.py" = ["E402"]

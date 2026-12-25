@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 采购域：开单 · 状态机（审批门禁）· AI 补货 -->
+<mapper namespace="com.jxc.mapper.PurchaseMapper">
+
+    <insert id="insertOrder">
+        INSERT INTO purchase_order(order_no, supplier, status, total_amt, created_by)
+        VALUES (#{orderNo}, #{supplier}, #{status}, #{total}, #{createdBy})
+    </insert>
+
+    <select id="selectIdByOrderNo" resultType="java.lang.Long">
+        SELECT id FROM purchase_order WHERE order_no=#{orderNo}
+    </select>
+
+    <insert id="insertItem">
+        INSERT INTO purchase_order_item(order_id, product_id, qty, price)
+        VALUES (#{orderId}, #{productId}, #{qty}, #{price})
+    </insert>
+
+    <select id="selectForTransition" resultType="java.util.HashMap">
+        SELECT id, status, total_amt FROM purchase_order WHERE order_no=#{orderNo}
+    </select>
+
+    <select id="selectItems" resultType="java.util.HashMap">
+        SELECT product_id, qty FROM purchase_order_item WHERE order_id=#{orderId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE purchase_order SET status=#{status}, updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectSupplierIdByName" resultType="java.util.HashMap">
+        SELECT id FROM supplier WHERE name=#{name}
+    </select>
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, order_no, supplier, status, total_amt, created_by
+        FROM purchase_order ORDER BY id DESC LIMIT 50
+    </select>
+
+    <select id="selectProductForSuggest" resultType="java.util.HashMap">
+        SELECT name, unit_price FROM product WHERE id=#{id}
+    </select>
+</mapper>

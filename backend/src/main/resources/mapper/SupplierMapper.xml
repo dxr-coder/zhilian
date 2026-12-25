@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 供应商域：主数据 · 合同 · 比价 -->
+<mapper namespace="com.jxc.mapper.SupplierMapper">
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, code, name, contact, phone, region, settlement_mode, credit_days, enabled
+        FROM supplier WHERE enabled=1
+        <if test="kw != null and kw != ''">
+            AND (name LIKE #{kw} OR code LIKE #{kw} OR contact LIKE #{kw})
+        </if>
+        ORDER BY id
+    </select>
+
+    <select id="selectById" resultType="java.util.HashMap">
+        SELECT id, code, name, contact, phone, region, settlement_mode, credit_days, enabled
+        FROM supplier WHERE id=#{id}
+    </select>
+
+    <select id="countByCode" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM supplier WHERE code=#{code}
+    </select>
+
+    <insert id="insertSupplier">
+        INSERT INTO supplier(code, name, contact, phone, region, settlement_mode, credit_days)
+        VALUES (#{code}, #{name}, #{contact}, #{phone}, #{region}, #{settlementMode}, #{creditDays})
+    </insert>
+
+    <select id="selectIdByCode" resultType="java.lang.Long">
+        SELECT id FROM supplier WHERE code=#{code}
+    </select>
+
+    <select id="selectContracts" resultType="java.util.HashMap">
+        SELECT id, contract_no, contract_type, title, terms, rebate_clause,
+        start_date, end_date, status
+        FROM supplier_contract WHERE supplier_id=#{supplierId} ORDER BY id
+    </select>
+
+    <select id="selectContractList" resultType="java.util.HashMap">
+        SELECT c.id, c.contract_no, c.contract_type, c.title, c.terms, c.rebate_clause,
+        c.start_date, c.end_date, c.status, s.name AS supplier
+        FROM supplier_contract c JOIN supplier s ON s.id=c.supplier_id
+        <if test="kw != null and kw != ''">
+            WHERE c.title LIKE #{kw} OR c.terms LIKE #{kw}
+               OR c.rebate_clause LIKE #{kw} OR s.name LIKE #{kw}
+        </if>
+        ORDER BY c.id
+    </select>
+
+    <select id="selectNameById" resultType="java.util.HashMap">
+        SELECT name FROM supplier WHERE id=#{id}
+    </select>
+
+    <select id="countContractByNo" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM supplier_contract WHERE contract_no=#{contractNo}
+    </select>
+
+    <insert id="insertContract">
+        INSERT INTO supplier_contract(supplier_id, contract_no, contract_type, title, terms,
+        rebate_clause, start_date, end_date, status)
+        VALUES (#{supplierId}, #{contractNo}, #{contractType}, #{title}, #{terms},
+        #{rebateClause}, #{startDate}, #{endDate}, 'ACTIVE')
+    </insert>
+
+    <select id="selectQuotes" resultType="java.util.HashMap">
+        SELECT s.code, s.name AS supplier, s.settlement_mode, s.credit_days,
+        p.sku, p.name AS product_name, q.price, q.lead_days
+        FROM supplier_quote q
+        JOIN supplier s ON s.id=q.supplier_id
+        JOIN product p ON p.id=q.product_id
+        WHERE p.sku LIKE #{skuLike} ORDER BY q.price ASC
+    </select>
+</mapper>

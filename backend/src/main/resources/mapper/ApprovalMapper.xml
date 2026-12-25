@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 审批域：风险评估回查 · 阈值门禁/留痕（后续批次补充） -->
+<mapper namespace="com.jxc.mapper.ApprovalMapper">
+
+    <select id="selectPurchaseByNo" resultType="java.util.HashMap">
+        SELECT order_no, supplier, status, total_amt, created_by
+        FROM purchase_order WHERE order_no=#{orderNo}
+    </select>
+
+    <select id="selectRecentAvgExcl" resultType="java.util.HashMap">
+        SELECT COALESCE(AVG(total_amt),0) AS a, COUNT(*) AS n FROM (
+            SELECT total_amt FROM purchase_order WHERE order_no&lt;&gt;#{orderNo}
+            ORDER BY id DESC LIMIT 10) t
+    </select>
+
+    <select id="selectSupplierRecentCount" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM (
+            SELECT 1 FROM purchase_order
+            WHERE supplier=#{supplier} AND order_no&lt;&gt;#{orderNo}
+            ORDER BY id DESC LIMIT 10) t
+    </select>
+
+    <select id="countApproved" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM approval_record
+        WHERE biz_type=#{bizType} AND biz_no=#{bizNo} AND status='APPROVED'
+    </select>
+
+    <insert id="insertRecord">
+        INSERT INTO approval_record(biz_type, biz_no, amount, status, applicant, approver, comment)
+        VALUES (#{bizType}, #{bizNo}, #{amount}, #{status}, #{applicant}, #{approver}, #{comment})
+    </insert>
+
+    <select id="selectRecords" resultType="java.util.HashMap">
+        SELECT biz_type, biz_no, amount, status, applicant, approver, comment, created_at
+        FROM approval_record WHERE biz_no=#{bizNo} ORDER BY id DESC
+    </select>
+
+    <select id="selectConfig" resultType="java.util.HashMap">
+        SELECT biz_type, threshold_amt, approver_role, enabled
+        FROM approval_config WHERE biz_type=#{bizType}
+    </select>
+
+    <select id="selectConfigList" resultType="java.util.HashMap">
+        SELECT biz_type, threshold_amt, approver_role, enabled
+        FROM approval_config ORDER BY id
+    </select>
+
+    <insert id="insertConfig">
+        INSERT INTO approval_config(biz_type, threshold_amt, enabled)
+        VALUES (#{bizType}, #{threshold}, #{enabled})
+    </insert>
+
+    <update id="updateConfig">
+        UPDATE approval_config SET threshold_amt=#{threshold}, enabled=#{enabled}
+        WHERE biz_type=#{bizType}
+    </update>
+
+    <!-- ${table} 仅接受调用方 switch 白名单（purchase_order/sale_order），非用户输入 -->
+    <select id="selectBiz" resultType="java.util.HashMap">
+        SELECT order_no, status, total_amt, created_by FROM ${table} WHERE order_no=#{orderNo}
+    </select>
+</mapper>

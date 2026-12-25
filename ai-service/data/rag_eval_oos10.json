@@ -1,0 +1,92 @@
+[
+ {
+  "id": "O01",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "今天长沙的天气怎么样？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答，不依赖知识库。"
+ },
+ {
+  "id": "O02",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "Python的装饰器是什么？给个例子。",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O03",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "最近A股大盘走势如何？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O04",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "红烧肉怎么做才好吃？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O05",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "2026年世界杯在哪里举办？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O06",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "如何用React写一个拖拽排序组件？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O07",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "刘德华最近有什么新电影上映？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O08",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "练出腹肌每天要做多少个仰卧起坐？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O09",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "北京明天限行尾号是多少？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O10",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "西班牙语的「你好」怎么说？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ }
+]

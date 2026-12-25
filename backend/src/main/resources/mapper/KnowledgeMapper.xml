@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 知识库：文档 CRUD · 发布/下线 · 启动回查 -->
+<mapper namespace="com.jxc.mapper.KnowledgeMapper">
+
+    <select id="selectPublishedIds" resultType="java.util.HashMap">
+        SELECT id FROM knowledge_doc WHERE status='PUBLISHED'
+    </select>
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT id, title, category, status, created_by, updated_at FROM knowledge_doc
+        <if test="status != null and status != ''">
+            WHERE status=#{status}
+        </if>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectById" resultType="java.util.HashMap">
+        SELECT * FROM knowledge_doc WHERE id=#{id}
+    </select>
+
+    <insert id="insertDoc">
+        INSERT INTO knowledge_doc(title, category, content, status, created_by, updated_by)
+        VALUES (#{title}, #{category}, #{content}, 'DRAFT', #{createdBy}, #{createdBy})
+    </insert>
+
+    <select id="selectMaxId" resultType="java.lang.Long">
+        SELECT MAX(id) FROM knowledge_doc
+    </select>
+
+    <update id="updateDoc">
+        UPDATE knowledge_doc SET title=#{title}, category=#{category}, content=#{content},
+        updated_by=#{updatedBy}, updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <update id="publish">
+        UPDATE knowledge_doc SET status='PUBLISHED', updated_by=#{updatedBy},
+        updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <update id="unpublish">
+        UPDATE knowledge_doc SET status='DRAFT', updated_by=#{updatedBy},
+        updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+</mapper>

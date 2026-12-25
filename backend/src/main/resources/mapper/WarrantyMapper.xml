@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 保修工单域：SN 绑定 · 状态机 · 在保判断 -->
+<mapper namespace="com.jxc.mapper.WarrantyMapper">
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT t.id, t.ticket_no, t.serial_no, p.sku, p.name AS product_name,
+        t.customer, t.purchase_date, t.issue, t.status, t.created_at
+        FROM warranty_ticket t JOIN product p ON p.id=t.product_id
+        <if test="kw != null and kw != ''">
+            WHERE t.serial_no LIKE #{kw} OR t.customer LIKE #{kw} OR t.ticket_no LIKE #{kw}
+        </if>
+        ORDER BY t.id DESC LIMIT 50
+    </select>
+
+    <select id="selectSerial" resultType="java.util.HashMap">
+        SELECT product_id FROM stock_serial WHERE serial_no=#{serialNo}
+    </select>
+
+    <insert id="insertTicket">
+        INSERT INTO warranty_ticket(ticket_no, serial_no, product_id, customer, contact,
+        purchase_date, issue, status, created_by)
+        VALUES (#{ticketNo}, #{serialNo}, #{productId}, #{customer}, #{contact},
+        #{purchaseDate}, #{issue}, 'OPEN', #{createdBy})
+    </insert>
+
+    <select id="selectStatusByTicketNo" resultType="java.util.HashMap">
+        SELECT status FROM warranty_ticket WHERE ticket_no=#{ticketNo}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE warranty_ticket SET status=#{status}, updated_at=CURRENT_TIMESTAMP
+        WHERE ticket_no=#{ticketNo}
+    </update>
+
+    <select id="selectTicketsBySerial" resultType="java.util.HashMap">
+        SELECT t.ticket_no, t.status, t.issue, t.purchase_date, p.sku,
+        p.name AS product_name, p.warranty_months
+        FROM warranty_ticket t JOIN product p ON p.id=t.product_id
+        WHERE t.serial_no=#{serialNo} ORDER BY t.id DESC
+    </select>
+
+    <select id="selectSnInfo" resultType="java.util.HashMap">
+        SELECT s.serial_no, s.status, p.sku, p.name AS product_name, p.warranty_months
+        FROM stock_serial s JOIN product p ON p.id=s.product_id WHERE s.serial_no=#{serialNo}
+    </select>
+
+    <select id="selectExpire" resultType="java.util.HashMap">
+        SELECT DATE_ADD(#{purchaseDate}, INTERVAL #{months} MONTH) AS expire
+    </select>
+
+    <select id="selectLeftDays" resultType="java.util.HashMap">
+        SELECT DATEDIFF(#{expireDate}, CURDATE()) AS left_days
+    </select>
+</mapper>

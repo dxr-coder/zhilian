@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 门店/用户范围：登录查用户 · 行级权限 store_id · 门店列表 -->
+<mapper namespace="com.jxc.mapper.StoreMapper">
+
+    <select id="selectUserByUsername" resultType="java.util.HashMap">
+        SELECT username, password_hash, role, enabled FROM sys_user WHERE username=#{username}
+    </select>
+
+    <update id="updatePasswordHash">
+        UPDATE sys_user SET password_hash=#{hash} WHERE username=#{username}
+    </update>
+
+    <select id="selectStoreIdByUsername" resultType="java.lang.Long">
+        SELECT store_id FROM sys_user WHERE username=#{username}
+    </select>
+
+    <select id="selectStores" resultType="java.util.HashMap">
+        SELECT id, code, name, region, manager, enabled FROM store ORDER BY id
+    </select>
+
+    <select id="selectStoreById" resultType="java.util.HashMap">
+        SELECT id, code, name, region, manager, enabled FROM store WHERE id=#{id}
+    </select>
+
+    <select id="selectStoreByCode" resultType="java.util.HashMap">
+        SELECT code, name, region, manager FROM store WHERE code=#{code}
+    </select>
+
+    <select id="selectWarehouseByCode" resultType="java.util.HashMap">
+        SELECT code, name, region FROM warehouse WHERE code=#{code}
+    </select>
+
+    <select id="selectStoreGeo" resultType="java.util.HashMap">
+        SELECT code, lat, lng FROM store WHERE store_type='LINE' AND lat IS NOT NULL
+    </select>
+
+    <select id="selectWarehouseGeo" resultType="java.util.HashMap">
+        SELECT code, lat, lng FROM warehouse WHERE lat IS NOT NULL
+    </select>
+
+    <select id="selectStoresForHaversine" resultType="java.util.HashMap">
+        SELECT code, name, region, manager, lat, lng FROM store
+        WHERE store_type='LINE' AND lat IS NOT NULL
+    </select>
+
+    <select id="selectWarehousesForHaversine" resultType="java.util.HashMap">
+        SELECT code, name, region, lat, lng FROM warehouse WHERE lat IS NOT NULL
+    </select>
+</mapper>

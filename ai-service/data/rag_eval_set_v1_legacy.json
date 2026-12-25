@@ -1,0 +1,2111 @@
+[
+ {
+  "id": "P001",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "question": "单笔金额达到多少的物资采购必须签订书面合同？",
+  "ground_truth": "单笔金额≥5000元的物资采购必须签订书面合同；小额零星采购可用订单替代。"
+ },
+ {
+  "id": "P002",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "question": "一份采购合同要经过哪些审核环节才能用印？",
+  "ground_truth": "合同经管理员审批后方可用印；由采购部起草并附比价附件，财务部复核付款条款与发票税率，法务/管理员审核条款。"
+ },
+ {
+  "id": "P003",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "question": "采购合同的违约金一般按什么标准计算？延期交付怎么计罚？",
+  "ground_truth": "违约金一般按合同总额5%计算；延期交付按日0.5‰计罚。"
+ },
+ {
+  "id": "P004",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "比价与议价管理规定",
+  "question": "单笔1万元以上的采购要求几家供应商比价？综合得分怎么算？",
+  "ground_truth": "不少于3家供应商比价；综合得分=价格60%+交期25%+质量15%。"
+ },
+ {
+  "id": "P005",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "比价与议价管理规定",
+  "question": "5000到1万元的采购要几家比价？低于5000元呢？",
+  "ground_truth": "5000～1万元不少于2家比价；低于5000元可单一来源但需备注原因。"
+ },
+ {
+  "id": "P006",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "比价与议价管理规定",
+  "question": "比价时有哪些行为被明令禁止？",
+  "ground_truth": "禁止拆单规避比价、先定供应商后补比价、与供应商串通报价。"
+ },
+ {
+  "id": "P007",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "供应商准入与考核办法",
+  "question": "供应商准入需要满足哪些基本条件？",
+  "ground_truth": "营业执照齐全、具备一般纳税人资格、近1年无重大质量事故；首次合作须样品验收合格。"
+ },
+ {
+  "id": "P008",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "采购",
+  "source_doc": "供应商准入与考核办法",
+  "question": "供应商分A/B/C三级，各级的标准是什么？C级怎么处理？",
+  "ground_truth": "A级：年采购额≥100万且合格率≥99%，优先分配订单；B级：合格率95%~99%正常合作；C级：合格率<95%或批量退货≥2次，限期整改3个月；连续两季度C级清退，清退后1年内不得重新准入。"
+ },
+ {
+  "id": "P009",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "供应商准入与考核办法",
+  "question": "供应商多久考核一次？考核哪几个维度？",
+  "ground_truth": "每季度考核一次；维度为到货合格率、交期达成率、价格竞争力、售后响应。"
+ },
+ {
+  "id": "P010",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "到货验收作业规范",
+  "question": "到货验收的完整流程分哪几步？",
+  "ground_truth": "到货登记核对送货单与采购单号→数量清点（按箱开抽检、贵重品全检）→外观检查→抽样通电测试（每批≥50台抽8台，AQL1.0）→合格入库并登记序列号→不合格挂起，24小时内通知采购与供应商。"
+ },
+ {
+  "id": "P011",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "到货验收作业规范",
+  "question": "到货后多少小时内必须完成验收？运输破损怎么索赔？",
+  "ground_truth": "到货后48小时内完成验收；运输破损由承运商责任的，验收单备注并拍照，48小时内发起理赔。"
+ },
+ {
+  "id": "P012",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "到货验收作业规范",
+  "question": "小家电按什么抽样标准进行通电测试？",
+  "ground_truth": "按AQL1.0抽样，每批≥50台抽8台。"
+ },
+ {
+  "id": "P013",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "返利与返点结算细则",
+  "question": "季度返利和年度返利各自的阶梯比例是多少？",
+  "ground_truth": "季度返利按实际回款额：≥50万返4%，≥100万返6%；年度返利按自然年采购总额：满100万返3%，满200万返5%。"
+ },
+ {
+  "id": "P014",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "返利与返点结算细则",
+  "question": "季度返利的对账和结算时限是怎么规定的？",
+  "ground_truth": "次月15日前对账，确认后30日内以货款抵扣。"
+ },
+ {
+  "id": "P015",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "返利与返点结算细则",
+  "question": "返利对账的口径是什么？哪些情况不计入当季返利？",
+  "ground_truth": "以已付款金额为准，退货部分扣减；跨季度订单不计入当季返利。"
+ },
+ {
+  "id": "P016",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "采购",
+  "source_doc": "代销与买断结算差异说明",
+  "question": "代销和买断两种模式在货权和应付处理上有什么区别？",
+  "ground_truth": "买断（BUY）：货权入库时转移，采购入库即确认应付账款，盘点差异由我方承担；代销（CONSIGN）：货权销售后转移，入库只登记代销库存不挂应付，按实际销量月结，月末对账后转应付。"
+ },
+ {
+  "id": "P017",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "采购",
+  "source_doc": "代销与买断结算差异说明",
+  "question": "代销模式下未售出的商品怎么退货？买断模式的退货又走什么流程？",
+  "ground_truth": "代销未售出商品可直接退供，不产生销售退货；买断退货须走销售退货并冲应付。"
+ },
+ {
+  "id": "P018",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "代销与买断结算差异说明",
+  "question": "系统里怎么区分一笔采购是代销还是买断？",
+  "ground_truth": "结算方式字段=CONSIGN为代销、BUY为买断；买断自动生成payable应付，代销不生成payable、由销售回传后代为生成。"
+ },
+ {
+  "id": "P019",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "合同违约与索赔处理流程",
+  "question": "发现供应商违约后，处理步骤是什么？",
+  "ground_truth": "1.采购在3个工作日内发出《违约通知单》并附证据；2.与供应商协商补货/折价/退款，目标7日内达成；3.协商不成按违约金条款索赔（一般合同总额5%）；4.争议金额>5万元提交管理员决定是否法律途径。"
+ },
+ {
+  "id": "P020",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "合同违约与索赔处理流程",
+  "question": "违约有哪几种情形？",
+  "ground_truth": "延期交付、数量短缺、质量不合格、擅自提价。"
+ },
+ {
+  "id": "P021",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "合同违约与索赔处理流程",
+  "question": "索赔结果会影响什么？",
+  "ground_truth": "索赔结果录入供应商考核，影响季度评级。"
+ },
+ {
+  "id": "R001",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "question": "跨境采购的合同有什么特殊要求？",
+  "ground_truth": "资料未覆盖：跨境采购、独家代理协议不在本办法范围，需另行专项审批。"
+ },
+ {
+  "id": "R005",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "返利与返点结算细则",
+  "question": "市场推广费用（广告补贴）怎么报销？",
+  "ground_truth": "资料未覆盖：市场推广费用报销走费用流程，不计入返利。"
+ },
+ {
+  "id": "R006",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "代销与买断结算差异说明",
+  "question": "联营扣点模式在系统里怎么结算？",
+  "ground_truth": "资料未覆盖：联营扣点模式（按销售额抽成）暂未在系统实现。"
+ },
+ {
+  "id": "R007",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "合同违约与索赔处理流程",
+  "question": "国际货物买卖争议走CISG仲裁的流程是什么？",
+  "ground_truth": "资料未覆盖：国际货物买卖仲裁（CISG）不在本流程内。"
+ },
+ {
+  "id": "P022",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "销售价格与折扣权限管理",
+  "question": "公司的价格体系分几层？",
+  "ground_truth": "挂牌价（unit_price）→客户等级价（GOLD/SILVER/NORMAL）→单笔协议价（需审批）。"
+ },
+ {
+  "id": "P023",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "销售",
+  "source_doc": "销售价格与折扣权限管理",
+  "question": "业务员、店长、区域经理的最低折扣权限分别是什么？",
+  "ground_truth": "业务员≥挂牌价95折；店长≥9折；区域经理≥85折；低于85折（毛利<10%时禁止）须总经理。"
+ },
+ {
+  "id": "P024",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "销售价格与折扣权限管理",
+  "question": "系统怎么防止绕过价格权限？",
+  "ground_truth": "报价接口quote按等级价返回；协议价走审批，防止绕过；同时禁止低于成本价销售、先发货后补价。"
+ },
+ {
+  "id": "P025",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "客户信用评级与授信管理办法",
+  "question": "客户信用评级看哪几个维度？",
+  "ground_truth": "合作年限、月均回款额、逾期次数、经营规模。"
+ },
+ {
+  "id": "P026",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "销售",
+  "source_doc": "客户信用评级与授信管理办法",
+  "question": "不同客户的身份对应多大授信额度？",
+  "ground_truth": "新客户默认0（必须款到发货）；老客户（合作≥6个月、无逾期）可申请5~10万；战略客户最高50万，须总经理审批。"
+ },
+ {
+  "id": "P027",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "客户信用评级与授信管理办法",
+  "question": "系统怎么自动拦住超信用额度的订单？授信多久复审一次？",
+  "ground_truth": "挂账出库时校验：未收应收合计+本单>额度→409拒绝出库；每半年复审一次，出现30天以上逾期立即降额或停授。"
+ },
+ {
+  "id": "P028",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "赊销账期与回款考核规定",
+  "question": "账期从哪一天起算？回款率的月度目标是多少？",
+  "ground_truth": "账期自挂账日（销售出库）起算，默认30天、最长60天；业务员月度回款率目标≥90%。"
+ },
+ {
+  "id": "P029",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "赊销账期与回款考核规定",
+  "question": "逾期30天和逾期60天分别怎么处罚？",
+  "ground_truth": "逾期30天扣当月提成10%；逾期60天暂停发货并启动催收。"
+ },
+ {
+  "id": "P030",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "赊销账期与回款考核规定",
+  "question": "逾期是怎么定义的？",
+  "ground_truth": "应收到期日（due_date）已过且未收清即为逾期；系统逾期清单每日更新。"
+ },
+ {
+  "id": "P031",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "销售退换货管理规定",
+  "question": "销售退货的完整流程是什么？",
+  "ground_truth": "客户申请→客服核实（序列号/订单）→门店或仓库收货检验→系统销售退货（RETURNED）→库存加回→应收冲减。"
+ },
+ {
+  "id": "P032",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "销售退换货管理规定",
+  "question": "哪些情况可以退换？哪些不可以？",
+  "ground_truth": "可退换：质量问题（7日内换新、15日内可退）、错发漏发、型号不符；不可退：人为损坏、拆封影响二次销售、超过三包期限的无理由退货。"
+ },
+ {
+  "id": "P033",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "销售退换货管理规定",
+  "question": "质量类退货的退款审批时限是多久？",
+  "ground_truth": "3个工作日内完成退款审批，原路退回。"
+ },
+ {
+  "id": "P034",
+  "type": "positive",
+  "qtype": "process",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "question": "促销活动的申请和执行有什么要求？",
+  "ground_truth": "活动方案（目标、档期、费用预算）提前7天报管理员；赠品须有库存（SKU登记）；满减在出库时自动抵扣记discount，赠品出库同时扣库存并记0元明细行；赠品库存不足则跳过并留审计，不阻断主单。"
+ },
+ {
+  "id": "P035",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "question": "促销费用多久核销一次？按什么计入？",
+  "ground_truth": "活动结束后7日内核销：赠品按成本价计入销售费用。"
+ },
+ {
+  "id": "P036",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "question": "促销活动有哪几种类型？",
+  "ground_truth": "满减（REDUCE）、赠品（GIFT）、限时折扣。"
+ },
+ {
+  "id": "P037",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "报价单管理规范",
+  "question": "标准报价单的有效期是多久？超期怎么办？",
+  "ground_truth": "有效期7天；超期需重新询价。"
+ },
+ {
+  "id": "P038",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "报价单管理规范",
+  "question": "报价单必须包含哪些要素？成交和未成交的报价单分别怎么归档？",
+  "ground_truth": "要素：客户名称、SKU、数量阶梯价、税率、有效期、业务员；成交报价单挂销售订单，未成交保留90天用于价格分析。"
+ },
+ {
+  "id": "P039",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "报价单管理规范",
+  "question": "系统报价的定价逻辑是什么？",
+  "ground_truth": "quote接口按客户等级+起批量返回等级价；促销生效时同时展示折后价与赠品。"
+ },
+ {
+  "id": "R008",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "销售价格与折扣权限管理",
+  "question": "员工内购价打几折？",
+  "ground_truth": "资料未覆盖：员工内购价（内部福利）另行规定。"
+ },
+ {
+  "id": "R009",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "客户信用评级与授信管理办法",
+  "question": "银行保理和供应链金融授信怎么操作？",
+  "ground_truth": "资料未覆盖：银行保理、供应链金融授信不在本办法范围。"
+ },
+ {
+  "id": "R010",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "赊销账期与回款考核规定",
+  "question": "现金客户（预收款客户）也参与回款考核吗？",
+  "ground_truth": "资料未覆盖：现金客户（预收款）不参与回款考核。"
+ },
+ {
+  "id": "R011",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "销售退换货管理规定",
+  "question": "定制商品（刻字、专供）能不能退？",
+  "ground_truth": "资料未覆盖：定制商品一律不退。"
+ },
+ {
+  "id": "R012",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "question": "双11线上平台大促的平台扣点怎么结算？",
+  "ground_truth": "资料未覆盖：线上平台大促的平台扣点另行结算。"
+ },
+ {
+  "id": "R013",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "销售",
+  "source_doc": "报价单管理规范",
+  "question": "投标类批量报价走什么流程？",
+  "ground_truth": "资料未覆盖：投标类批量报价走专项流程。"
+ },
+ {
+  "id": "P040",
+  "type": "positive",
+  "qtype": "process",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "question": "盘点的完整流程分哪几步？",
+  "ground_truth": "1.系统生成盘点单（快照账面数）2.双人盲盘：一人点数一人记录 3.录入实盘数，系统计算差异 4.差异复盘：差异≥1%或金额≥500元必须复盘一次 5.确认调账：差异写入库存流水（ADJUST），账面校正为实盘数。"
+ },
+ {
+  "id": "P041",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "question": "盘点有哪几种类型？分别在什么时机做？",
+  "ground_truth": "月度盘点：每月末最后一个工作日，全仓全品类；抽盘：每周抽10个SKU核对；临时盘点：换保管员、发生差异时随时进行。"
+ },
+ {
+  "id": "P042",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "question": "盘亏和盘盈分别怎么处理？",
+  "ground_truth": "盘亏：查流水、查监控，无法查明的按保管责任划分（仓管70%、主管30%）；盘盈：查明来源后调整，不得私自截留。"
+ },
+ {
+  "id": "P043",
+  "type": "positive",
+  "qtype": "process",
+  "category": "库存",
+  "source_doc": "跨仓调拨与序列号管理规范",
+  "question": "跨仓调拨的状态流转是怎样的？",
+  "ground_truth": "区域仓缺货→中心仓调拨单DRAFT→SHIPPED（中心仓扣减）→RECEIVED（区域仓入库）→COMPLETED。"
+ },
+ {
+  "id": "P044",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "跨仓调拨与序列号管理规范",
+  "question": "什么商品出入库要登记序列号？调拨时限是多少？",
+  "ground_truth": "单价≥1000元的商品出入库登记序列号；同城调拨24小时内送达，跨区72小时。"
+ },
+ {
+  "id": "P045",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "question": "报损报废分几级？各级怎么处理？",
+  "ground_truth": "一级（可修复）：返厂维修，费用<500元仓管审批；二级（不可修复有残值）：折价处理，需管理员审批；三级（无残值/安全隐患）：强制报废，双人监督销毁。流程：发现→挂起隔离→拍照定损→审批→系统报损出库→残值入库或销毁记录。"
+ },
+ {
+  "id": "P046",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "question": "非人为损耗和人为损坏在责任上怎么区分？",
+  "ground_truth": "非人为损耗计入经营成本；人为损坏按残值100%赔偿并在考核扣分。"
+ },
+ {
+  "id": "P047",
+  "type": "positive",
+  "qtype": "process",
+  "category": "库存",
+  "source_doc": "效期与批次管理制度",
+  "question": "效期管理的规则有哪些？",
+  "ground_truth": "先进先出（FIFO）：出库按入库批次顺序；剩余保质期<1/3标黄、<30天标红并生成清仓建议；过期品当日下架隔离，按报损流程处理；入库登记批次号与生产日期，出库回写批次。"
+ },
+ {
+  "id": "P048",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "库位与仓位管理规范",
+  "question": "仓位编码规则是什么？A/B/C区怎么划分？",
+  "ground_truth": "仓库-区-架-层，如MAIN-A-03-2；A区高频出库（ABC分类A类商品）、B区中频、C区呆滞与季节品。"
+ },
+ {
+  "id": "P049",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "库位与仓位管理规范",
+  "question": "库位管理有哪些日常要求？",
+  "ground_truth": "货位不落地、标识朝外、通道宽度≥1.2米；动碰盘点（出入库时顺手核对）。"
+ },
+ {
+  "id": "P050",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "安全库存与补货制度",
+  "question": "小家电整机和日用耗材的安全库存分别是多少？",
+  "ground_truth": "小家电整机（如SKU-001电饭煲）安全库存20台；日用耗材与配件50件；ABC分类A类商品安全库存上浮20%。"
+ },
+ {
+  "id": "P051",
+  "type": "positive",
+  "qtype": "process",
+  "category": "库存",
+  "source_doc": "安全库存与补货制度",
+  "question": "补货数量怎么计算？补货需要审批吗？",
+  "ground_truth": "实际库存低于安全库存时生成补货建议；补货数量参考日均销量×补货周期（默认14天），且不得低于缺口；单次采购金额超过5000元须管理员审批，补货建议可一键转采购草稿。"
+ },
+ {
+  "id": "P052",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "安全库存与补货制度",
+  "question": "设定安全库存的总则是什么？",
+  "ground_truth": "为保障供货连续，商品库存不得低于安全库存线。"
+ },
+ {
+  "id": "R014",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "question": "委托第三方仓代管的库存怎么盘点？",
+  "ground_truth": "资料未覆盖：委托代管库存（第三方仓）盘点由协议另行约定。"
+ },
+ {
+  "id": "R016",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "question": "厂家召回的产品怎么返厂？",
+  "ground_truth": "资料未覆盖：召回产品的返厂由厂家流程主导。"
+ },
+ {
+  "id": "R019",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "安全库存与补货制度",
+  "question": "双11、春节的季节性备货计划怎么制定？",
+  "ground_truth": "资料未覆盖：季节性备货按专项备货计划执行。"
+ },
+ {
+  "id": "P053",
+  "type": "positive",
+  "qtype": "process",
+  "category": "财务",
+  "source_doc": "应收账款与回款管理办法",
+  "question": "应收账款是怎么产生和核销的？",
+  "ground_truth": "销售出库（SHIPPED）自动生成应收，金额=订单折后总额；部分收款记PARTIAL，收清记PAID，超额收款拒绝（409）。"
+ },
+ {
+  "id": "P054",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "应收账款与回款管理办法",
+  "question": "账龄分析怎么划分？各段的含义是什么？",
+  "ground_truth": "0-30天正常、31-60天关注、61-90天预警、>90天高风险并暂停授信客户发货。"
+ },
+ {
+  "id": "P055",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "应收账款与回款管理办法",
+  "question": "逾期多久计提坏账准备？比例怎么算？",
+  "ground_truth": "逾期>180天计提坏账准备，计提比例按账龄5%~50%，须总经理批准核销。"
+ },
+ {
+  "id": "P056",
+  "type": "positive",
+  "qtype": "process",
+  "category": "财务",
+  "source_doc": "应付账款与付款审批规定",
+  "question": "付款审批按金额分几档？",
+  "ground_truth": "≤1万财务复核；1万~5万财务+管理员；>5万总经理审批。"
+ },
+ {
+  "id": "P057",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "应付账款与付款审批规定",
+  "question": "付款要遵循什么原则？",
+  "ground_truth": "先对账后付款；付款金额≤应付余额（超额拒绝409）；优先支付到期与逾期款。"
+ },
+ {
+  "id": "P058",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "应付账款与付款审批规定",
+  "question": "应付账款在什么时候生成？付款计划按什么排序？",
+  "ground_truth": "采购入库生成应付；付款计划按账期（due_date）自动排序。"
+ },
+ {
+  "id": "P059",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "question": "开票需要满足什么条件？税率是多少？",
+  "ground_truth": "已出库（SHIPPED/COMPLETED）的销售单可开票，未出库不开票；默认税率13%，价税合计=不含税金额×(1+税率)。"
+ },
+ {
+  "id": "P060",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "question": "当月发票作废和跨月发票分别怎么处理？",
+  "ground_truth": "当月发票作废须管理员审批；跨月只能红冲。"
+ },
+ {
+  "id": "P061",
+  "type": "positive",
+  "qtype": "process",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "question": "发票开具后多久交付给客户？",
+  "ground_truth": "电子发票1个工作日内发送；纸质发票3个工作日内邮寄。"
+ },
+ {
+  "id": "P062",
+  "type": "positive",
+  "qtype": "process",
+  "category": "财务",
+  "source_doc": "总账与凭证管理制度",
+  "question": "三大业务各自生成什么凭证分录？",
+  "ground_truth": "出库：借应收/贷主营收入；收款：借银行存款/贷应收；采购入库：借库存商品/贷应付。"
+ },
+ {
+  "id": "P063",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "总账与凭证管理制度",
+  "question": "凭证的两条硬性规则是什么？手工凭证有什么要求？",
+  "ground_truth": "每张凭证借贷必须相等；试算时借方合计=贷方合计，不平不得结账。手工凭证摘要必填、借贷科目不得相同、金额必须平衡，系统校验不平拒绝过账。"
+ },
+ {
+  "id": "P064",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "费用报销管理规定",
+  "question": "差旅住宿的报销标准是多少？",
+  "ground_truth": "一线城市≤400元/晚，其他城市≤300元/晚。"
+ },
+ {
+  "id": "P065",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "费用报销管理规定",
+  "question": "费用报销有哪些禁止行为？审批后多久打款？",
+  "ground_truth": "禁止白条入账、连号发票、跨月超30天报销；主管审批、财务复核后3个工作日内打款。"
+ },
+ {
+  "id": "P066",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "question": "毛利和毛利率的计算口径是什么？",
+  "ground_truth": "毛利=销售收入−销售成本，按明细行sale_amt−cost_amt汇总；毛利率=毛利÷销售收入，保留两位小数百分比。"
+ },
+ {
+  "id": "P067",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "question": "「上月」和「本月」在系统里分别指什么时间范围？",
+  "ground_truth": "「上月」指自然月上月1日至月末；「本月」指本月1日至今天。"
+ },
+ {
+  "id": "P068",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "question": "满减和赠品在收入口径上怎么体现？",
+  "ground_truth": "满减后的折后金额计入销售收入；赠品0元行不计入收入但扣减库存成本。"
+ },
+ {
+  "id": "R020",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "应收账款与回款管理办法",
+  "question": "银承、商承这些票据贴现怎么处理？",
+  "ground_truth": "资料未覆盖：票据（银承、商承）贴现由资金组处理。"
+ },
+ {
+  "id": "R021",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "应付账款与付款审批规定",
+  "question": "预付款（定金超过30%）需要什么特殊支持？",
+  "ground_truth": "资料未覆盖：预付款（定金比例>30%）须合同专项条款支持。"
+ },
+ {
+  "id": "R022",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "question": "出口退税和进项认证怎么操作？",
+  "ground_truth": "资料未覆盖：出口退税、进项认证由税务会计专项处理。"
+ },
+ {
+  "id": "R025",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "question": "门店联营扣点的收入确认按什么会计准则处理？",
+  "ground_truth": "资料未覆盖：门店联营扣点收入确认按会计准则专项处理。"
+ },
+ {
+  "id": "P069",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "question": "保修工单从建立到关闭的状态流转是怎样的？",
+  "ground_truth": "OPEN→PROCESSING→RESOLVED→CLOSED；中途可CANCELLED；终态不可再迁（系统409拦截）。"
+ },
+ {
+  "id": "P070",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "question": "保修工单的响应和修复时限分别是多久？",
+  "ground_truth": "接单后2小时内电话预约；修复7日内完成（同型号换新不超过15日）；超时自动升级管理员。"
+ },
+ {
+  "id": "P071",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "question": "建单对序列号有什么要求？在保怎么判断？",
+  "ground_truth": "序列号必须在出入库登记中存在；在保=购买日+商品保修月数≥今天；三包期内主要部件换新2次仍故障可退。"
+ },
+ {
+  "id": "P072",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "服务",
+  "source_doc": "退换修判定细则",
+  "question": "7日内和15日内出现性能故障分别怎么处理？",
+  "ground_truth": "7日内性能故障：客户可选换新或退货；15日内性能故障：换新。"
+ },
+ {
+  "id": "P073",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "退换修判定细则",
+  "question": "三包期内修理几次仍不能正常使用可以换新或退货？",
+  "ground_truth": "同一故障修理2次仍不能正常使用→换新；换新后30日内再发故障→退货。"
+ },
+ {
+  "id": "P074",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "退换修判定细则",
+  "question": "哪些情况不属三包范围？",
+  "ground_truth": "无有效发票与序列号、不可抗力、人为损坏、擅自改装。"
+ },
+ {
+  "id": "P075",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "上门维修服务规范",
+  "question": "上门维修的预约时限和到达时间要求是什么？",
+  "ground_truth": "接单后2小时内电话预约，约定时段±30分钟内到达。"
+ },
+ {
+  "id": "P076",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "上门维修服务规范",
+  "question": "上门服务有哪些规范要求？完工后怎么确认？",
+  "ground_truth": "穿工装、带鞋套、先检测后报价，维修前告知费用（保内免费）；维修单拍照留档，更换配件登记新序列号；完工后客户签字，48小时内回访，不满意工单重开。"
+ },
+ {
+  "id": "P077",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "上门维修服务规范",
+  "question": "上门维修的费用告知规则是什么？",
+  "ground_truth": "先检测后报价，维修前告知费用，保修期内免费。"
+ },
+ {
+  "id": "P078",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "服务",
+  "source_doc": "客户投诉处理办法",
+  "question": "投诉分几级？各级的响应时限是什么？",
+  "ground_truth": "一般（时效、态度）：24小时内答复；重大（质量批次、媒体曝光）：2小时内上报管理员，24小时出方案。流程：受理登记→责任部门核实→方案沟通→执行→回访关闭。"
+ },
+ {
+  "id": "P079",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "客户投诉处理办法",
+  "question": "赔偿权限是怎么分级的？",
+  "ground_truth": "≤500元客服主管；≤2000元管理员；超出报总经理。"
+ },
+ {
+  "id": "P080",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "客户投诉处理办法",
+  "question": "处理投诉时有哪些禁止行为？",
+  "ground_truth": "禁止与客户争执、私自承诺超出三包范围的补偿。"
+ },
+ {
+  "id": "P081",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "售后配件管理办法",
+  "question": "备件库怎么管理？领用有什么规则？",
+  "ground_truth": "按近3月维修量设定安全库存（TOP20机型易损件必备）；维修领用凭工单号，旧件回收登记（旧件率考核≥80%）；备件库每月抽盘、季度全盘。"
+ },
+ {
+  "id": "P082",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "售后配件管理办法",
+  "question": "备件库的盘点频率是多少？",
+  "ground_truth": "每月抽盘，季度全盘，差异按库存盘点制度处理。"
+ },
+ {
+  "id": "P083",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "序列号保修查询操作指引",
+  "question": "客户报修时序列号查询的完整步骤是什么？",
+  "ground_truth": "1.客户报序列号（机身条码SN-开头）2.系统保修查询返回在保状态、到期日、历史工单 3.无工单记录提示补登购买日期后计算在保 4.SN不存在核对是否输错或非本渠道商品。"
+ },
+ {
+  "id": "P084",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "序列号保修查询操作指引",
+  "question": "在保的计算口径是什么？赠品配件保修多久？",
+  "ground_truth": "在保=购买日+warranty_months≥今天；赠品配件保修6个月。"
+ },
+ {
+  "id": "P085",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "部分商品修理更换退货责任规定（三包规定·1995）",
+  "question": "三包规定第九条：产品售出几日内发生性能故障，消费者可以选择退货、换货或修理？退货款怎么退？",
+  "ground_truth": "产品自售出之日起7日内发生性能故障，消费者可以选择退货、换货或修理；退货时销售者应当按发票价格一次退清货款。"
+ },
+ {
+  "id": "P086",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "部分商品修理更换退货责任规定（三包规定·1995）",
+  "question": "三包有效期内，修理几次仍不能正常使用的产品怎么处理？",
+  "ground_truth": "修理两次仍不能正常使用的产品，凭修理者提供的修理记录和证明，由销售者负责为消费者免费调换同型号同规格的产品或者按规定退货。"
+ },
+ {
+  "id": "P087",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "部分商品修理更换退货责任规定（三包规定·1995）",
+  "question": "三包规定的立法目的是什么？依据哪些法律制定？",
+  "ground_truth": "为保护消费者的合法权益，明确销售者、修理者、生产者承担的部分商品的修理、更换、退货的责任和义务；根据《中华人民共和国产品质量法》《中华人民共和国消费者权益保护法》及有关规定制定。"
+ },
+ {
+  "id": "P088",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "部分商品修理更换退货责任规定（三包规定·1995）",
+  "question": "三包责任的基本原则是什么？",
+  "ground_truth": "目录中规定的产品实行谁经销谁负责三包的原则（第三条）。"
+ },
+ {
+  "id": "R026",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "question": "人为进水、私自拆机的付费维修怎么报价？",
+  "ground_truth": "资料未覆盖：人为进水、私自拆机的付费维修报价另流程。"
+ },
+ {
+  "id": "R029",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "序列号保修查询操作指引",
+  "question": "二手交易的商品保修从什么时候算起？",
+  "ground_truth": "资料未覆盖：二手交易商品保修以首次激活日计算（暂未实现，人工判断）。"
+ },
+ {
+  "id": "P089",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "运输费用与运费分担条款",
+  "question": "采购入库和销售出库的运费分别由谁承担？",
+  "ground_truth": "采购入库：供应商至我方仓库运费由供方承担（合同另有约定除外）；销售出库：市区配送我方承担，外地托运客户承担（到付可选）。"
+ },
+ {
+  "id": "P090",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "运输费用与运费分担条款",
+  "question": "市内配送和外托运费的计费标准分别是什么？",
+  "ground_truth": "市内配送：单次≤30公里80元/趟，超里程2元/公里；外托运费：按重量/体积孰高，起步价30元。"
+ },
+ {
+  "id": "P091",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "运输费用与运费分担条款",
+  "question": "运输破损的理赔时限和流程是什么？",
+  "ground_truth": "验收时外包装破损可拒收；签收后发现内损24小时内凭照片理赔，承运商7日内赔付。"
+ },
+ {
+  "id": "P092",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "承运商选择与考核办法",
+  "question": "承运商准入需要什么条件？月度考核哪几个维度？",
+  "ground_truth": "准入：证照齐全（道路运输经营许可证）、保价额度≥10万元、试运3单无破损；考核（月度）：时效达成率40%、破损率30%、回单及时率20%、价格10%。"
+ },
+ {
+  "id": "P093",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "承运商选择与考核办法",
+  "question": "承运商考核结果怎么影响派单？",
+  "ground_truth": "A级优先派单70%；C级（破损率>1%）暂停派单整改。"
+ },
+ {
+  "id": "P094",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "承运商选择与考核办法",
+  "question": "首次合作的承运商要经过什么验证？",
+  "ground_truth": "试运3单无破损方可准入。"
+ },
+ {
+  "id": "P095",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "物流",
+  "source_doc": "货物签收与破损理赔规范",
+  "question": "外包装破损和内件破损分别怎么处理？",
+  "ground_truth": "外包装破损：当场拍照并备注「外破」，可拒收；内件破损：签收后24小时内拍照+开箱视频报备。"
+ },
+ {
+  "id": "P096",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "货物签收与破损理赔规范",
+  "question": "理赔多久内提交？没按时赔付怎么办？",
+  "ground_truth": "48小时内提交承运商，附运单、照片、价值证明；7日内未赔付升级商务追偿。"
+ },
+ {
+  "id": "P097",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "物流",
+  "source_doc": "货物签收与破损理赔规范",
+  "question": "签收时对件数和外包装有什么要求？",
+  "ground_truth": "收货人核对件数与外包装后签字；代收须注明关系。"
+ },
+ {
+  "id": "P098",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "物流",
+  "source_doc": "配送时效与加急管理规定",
+  "question": "市区、省内、跨区的配送时效分别是什么？",
+  "ground_truth": "市区当日达（16:00前出库）；省内次日达；跨省2-3日达。"
+ },
+ {
+  "id": "P099",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "配送时效与加急管理规定",
+  "question": "加急怎么收费？超时怎么跟进？",
+  "ground_truth": "加急补差价（普通运费×1.5），优先派单当日出库；配送单IN_TRANSIT超过承诺时效24小时系统提醒客服跟进。"
+ },
+ {
+  "id": "P100",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "偏远地区配送附加费说明",
+  "question": "偏远地区附加费怎么收？哪些地方算偏远？",
+  "ground_truth": "新疆、西藏、青海、内蒙古部分盟市、海南离岛等以承运商偏远地区表为准；基础运费上加收30%~80%；单件超50kg加收50元/件；报价与下单页提示附加费。"
+ },
+ {
+  "id": "P101",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "物流",
+  "source_doc": "铁路货物运输合同（国家工商总局1991示范文本）",
+  "question": "这份铁路货物运输合同示范文本的合同编号体系是什么？运输关系的当事人是谁？",
+  "ground_truth": "GF—91开头的国家工商总局示范文本编号；运输关系当事人为托运人与承运人，涉及发站、到站、收货人，凭货票承运。"
+ },
+ {
+  "id": "P102",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "铁路货物运输合同（国家工商总局1991示范文本）",
+  "question": "铁路运输合同的货物交付链路是怎样的？",
+  "ground_truth": "托运人→发站→到站→收货人；由承运人/托运人装车并施封，凭货票编号跟踪，托运人盖章或签字确认、发站承运日期戳。"
+ },
+ {
+  "id": "P103",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "物流",
+  "source_doc": "铁路货物运输合同（国家工商总局1991示范文本）",
+  "question": "合同示范文本的使用有什么法律后果说明？",
+  "ground_truth": "当事人参照合同示范文本订立合同的，应充分理解条款内容，并自行承担合同订立履行所发生的法律后果；理解争议按有关法律法规解释；冒用示范文本违法的将被依法追究责任。"
+ },
+ {
+  "id": "P104",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "仓储合同（国家工商总局2000示范文本）",
+  "question": "仓储合同的示范文本编号是什么？合同当事人是哪两方？",
+  "ground_truth": "GF—2000—0901；当事人为保管人与存货人。"
+ },
+ {
+  "id": "P105",
+  "type": "positive",
+  "qtype": "process",
+  "category": "物流",
+  "source_doc": "仓储合同（国家工商总局2000示范文本）",
+  "question": "存货人交付仓储物后，保管人必须做什么？入库检验怎么约定？",
+  "ground_truth": "存货人交付仓储物后，保管人应当给付仓单（第六条）；入库检验的方法、时间与地点由合同约定（第五条）。"
+ },
+ {
+  "id": "P106",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "物流",
+  "source_doc": "仓储合同（国家工商总局2000示范文本）",
+  "question": "仓储合同需要明确哪些储存要素？",
+  "ground_truth": "储存场所、储存物占用仓库位置及面积（第二条）；仓储物是否有瑕疵（第三条）；是否需要特殊保管措施（第四条）；储存期限起止（第七条）。"
+ },
+ {
+  "id": "R030",
+  "type": "refuse",
+  "qtype": "concept",
+  "category": "物流",
+  "source_doc": "运输费用与运费分担条款",
+  "question": "冷链运输和贵重品保价运输的费率是多少？",
+  "ground_truth": "资料未覆盖：冷链、贵重品保价运输费率另行协议。"
+ },
+ {
+  "id": "P107",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "角色与权限矩阵说明",
+  "question": "系统里有哪三种角色？各能做什么？",
+  "ground_truth": "VIEWER：只读（浏览、问数、制度问答）；OPERATOR：业务操作（开单、出库、收款、盘点、促销执行）；ADMIN：全局（审批、阈值配置、授信、合同、权限管理）。"
+ },
+ {
+  "id": "P108",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "角色与权限矩阵说明",
+  "question": "为什么前端隐藏按钮不算安全手段？",
+  "ground_truth": "关键写操作服务端必须二次校验角色——前端隐藏按钮不作为安全手段，非admin改配置会被服务端403拒绝。"
+ },
+ {
+  "id": "P109",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "角色与权限矩阵说明",
+  "question": "行级权限是怎么划分的？绑定门店的用户能看什么？",
+  "ground_truth": "绑定门店的用户仅见本店销售与应收；ADMIN见全部；行级权限按组织→门店→用户三级划分。"
+ },
+ {
+  "id": "P110",
+  "type": "positive",
+  "qtype": "process",
+  "category": "人事",
+  "source_doc": "门店组织与岗位职责",
+  "question": "店长的职责有哪些？",
+  "ground_truth": "本店销售目标达成、库存准确率、人员排班；系统内为门店数据第一责任人。"
+ },
+ {
+  "id": "P111",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "门店组织与岗位职责",
+  "question": "店长账号的数据边界是什么？跨店数据怎么看？",
+  "ground_truth": "店长账号绑定本店store_id，跨店数据需区域经理账号。"
+ },
+ {
+  "id": "P112",
+  "type": "positive",
+  "qtype": "process",
+  "category": "人事",
+  "source_doc": "门店组织与岗位职责",
+  "question": "店员的日常职责是什么？",
+  "ground_truth": "收银、陈列、盘点执行；单据当日录入。"
+ },
+ {
+  "id": "P113",
+  "type": "positive",
+  "qtype": "compare",
+  "category": "人事",
+  "source_doc": "审批权限层级规定",
+  "question": "采购超过5000元由谁审批？各层级的审批权限怎么分？",
+  "ground_truth": "采购>5000元管理员审批（系统阈值可配）；应付付款按金额分档（财务/管理员/总经理）；信用额度调整管理员；折扣<85折总经理。"
+ },
+ {
+  "id": "P114",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "审批权限层级规定",
+  "question": "审批的两条纪律是什么？超时怎么办？",
+  "ground_truth": "审批人不得审批自己的申请；超时48小时自动提醒，72小时升级上级；系统在订单ORDERED前校验审批记录，未审批409。"
+ },
+ {
+  "id": "P115",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "人事",
+  "source_doc": "账号与密码安全管理规定",
+  "question": "密码有什么要求？输错几次会被锁定？",
+  "ground_truth": "≥8位含字母与数字；90天强制更换；5次失败锁定30分钟。"
+ },
+ {
+  "id": "P116",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "账号与密码安全管理规定",
+  "question": "账号管理有哪些红线？哪些操作会进审计日志？",
+  "ground_truth": "一人一号禁止共享，离职当日停用；权限变更、阈值调整、付款均记审计日志（谁、何时、从什么改成什么）。"
+ },
+ {
+  "id": "P117",
+  "type": "positive",
+  "qtype": "process",
+  "category": "人事",
+  "source_doc": "员工交接与数据归属规则",
+  "question": "离职或调岗的交接流程和时限是什么？",
+  "ground_truth": "离职/调岗前5个工作日发起交接：客户资源、在途单据、库存钥匙；接手人确认后原账号停用；未交接完成不予离职工资结算（按劳动合同约定）。"
+ },
+ {
+  "id": "P118",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "人事",
+  "source_doc": "员工交接与数据归属规则",
+  "question": "客户和供应商数据归谁所有？",
+  "ground_truth": "客户与供应商关系归属公司，个人不得带走；系统账号内聊天与单据随岗位转移。"
+ },
+ {
+  "id": "P119",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "采购销售状态机规范",
+  "question": "采购单的完整状态机是什么？哪些跳转会被拒绝？",
+  "ground_truth": "DRAFT→ORDERED→PARTIAL_RECEIVED→RECEIVED→STOCKED；异常CANCELLED/RETURNED；非法跳转一律409（如DRAFT直接RECEIVED）；ORDERED前金额超阈值必须有审批记录；入库只在RECEIVED发生一次，STOCKED不重复加库存。"
+ },
+ {
+  "id": "P120",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "采购销售状态机规范",
+  "question": "销售单状态机中SHIPPED这一步会同时触发哪些动作？",
+  "ground_truth": "SHIPPED：乐观锁扣库存+挂应收+建配送单+促销生效（满减记discount、赠品扣库存）。"
+ },
+ {
+  "id": "P121",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "流程",
+  "source_doc": "采购销售状态机规范",
+  "question": "销售退货RETURNED时库存和应收怎么处理？",
+  "ground_truth": "退货RETURNED：库存加回；应收保持由财务处理（已收部分不自动退钱）。"
+ },
+ {
+  "id": "P122",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "流程",
+  "source_doc": "AI助手使用与降级应急预案",
+  "question": "AI助手的铁律是什么？哪些操作AI绝对不碰？",
+  "ground_truth": "AI能读库、不能写库，只读只答；扣库存、改权限、动钱等写操作全部由Java业务完成，AI永不直接落库。"
+ },
+ {
+  "id": "P123",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "AI助手使用与降级应急预案",
+  "question": "AI服务挂了怎么降级？分几步？",
+  "ground_truth": "1.AI服务超时/异常重试1次 2.仍失败→业务接口503降级提示，表单与流程照常（纯Java路径）3.紧急关闭→/ai/v1/switch一键切换为纯规则模式。"
+ },
+ {
+  "id": "P124",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "流程",
+  "source_doc": "AI助手使用与降级应急预案",
+  "question": "问数和制度问答怎么分流？遇到资料没覆盖的问题怎么答？",
+  "ground_truth": "经营数字→问数（NL2SQL+沙箱）；制度条款→RAG问答，边界由网关判断；资料未覆盖的问题明确回答「资料未覆盖」，禁止编造数字与条款。"
+ },
+ {
+  "id": "P125",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "数据安全与备份管理规定",
+  "question": "MySQL的备份策略是什么？RTO和RPO目标是多少？",
+  "ground_truth": "每日全量+binlog增量，保留30天；每季度恢复演练，RTO≤4小时、RPO≤24小时；Redis缓存不备份（可重建）。"
+ },
+ {
+  "id": "P126",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "流程",
+  "source_doc": "数据安全与备份管理规定",
+  "question": "生产库的账号和数据导出有什么规定？",
+  "ground_truth": "生产库账号最小权限；导出数据须管理员审批。"
+ },
+ {
+  "id": "P127",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "新员工入职操作手册",
+  "question": "新员工入职第一周和第二周分别要完成什么？",
+  "ground_truth": "第1天：账号开通、审计日志培训、只读熟悉三大页面；第1周：跟单练习开销售单→出库→收款全流程（测试环境），熟悉状态机非法跳转409；第2周：独立值班处理待办工作台；第4周实操考核：开单准确率100%、独立完成盘点一次。"
+ },
+ {
+  "id": "P128",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "流程",
+  "source_doc": "新员工入职操作手册",
+  "question": "新员工的转正实操考核标准是什么？",
+  "ground_truth": "第4周实操考核：开单准确率100%、能独立完成盘点一次。"
+ },
+ {
+  "id": "P129",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "门店",
+  "source_doc": "苏宁杭州店盘点差异说明（2026年11月）",
+  "question": "苏宁杭州店11月盘点的差异率和金额差异是多少？",
+  "ground_truth": "抽盘40个SKU，差异3个，差异率7.5%（件数口径），金额差异386元。"
+ },
+ {
+  "id": "P130",
+  "type": "positive",
+  "qtype": "process",
+  "category": "门店",
+  "source_doc": "苏宁杭州店盘点差异说明（2026年11月）",
+  "question": "苏宁杭州店三个差异品的原因分别是什么？整改要求是什么？",
+  "ground_truth": "SKU-001电饭煲-2：样机出样未走样机出库单；SKU-FAN-05落地扇+1：上月调拨入库重复登记已冲正；SKU-GIFT饭勺-3：促销赠品随单发出未录单。整改：样机领用必须走单据店长日审；赠品发出强制0元明细行；12月起每月25日抽盘。"
+ },
+ {
+  "id": "P131",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "门店",
+  "source_doc": "苏宁杭州店盘点差异说明（2026年11月）",
+  "question": "这份盘点差异说明适用于哪些门店？",
+  "ground_truth": "本说明仅适用于苏宁杭州店，其他门店参照各自盘点差异报告执行。"
+ },
+ {
+  "id": "P132",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "门店",
+  "source_doc": "苏宁杭州店冬季促销执行细则",
+  "question": "苏宁杭州店冬季促销的档期和本店加码活动是什么？",
+  "ground_truth": "2026-12-01至2026-12-31，与公司「年末满减」同步（满5000减300）；本店加码：满999元赠SKU-GIFT饭勺一只（限每日前30名，赠品库存50只用完即止）、会员双倍积分（手工登记次月返）。"
+ },
+ {
+  "id": "P133",
+  "type": "positive",
+  "qtype": "process",
+  "category": "门店",
+  "source_doc": "苏宁杭州店冬季促销执行细则",
+  "question": "本店促销对赠品和价签的执行要求是什么？",
+  "ground_truth": "赠品必须走系统0元明细行出库，禁止私自塞赠品；每日闭店核对赠品剩余，低于10只报补；价签与系统价一致，店长每日开市抽查10个SKU。"
+ },
+ {
+  "id": "P134",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "门店",
+  "source_doc": "苏宁杭州店冬季促销执行细则",
+  "question": "本促销细则的解释权归谁？适用范围是什么？",
+  "ground_truth": "仅适用于苏宁杭州店，解释权归店长与运营部。"
+ },
+ {
+  "id": "M002",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "应收账款与回款管理办法",
+  "question": "一笔挂账应收从产生到收清，涉及哪些制度的约束？",
+  "ground_truth": "销售出库SHIPPED自动生成应收（金额=折后总额）→受客户信用额度拦截（超额度409）→账期按due_date起算→部分收款记PARTIAL、收清记PAID、超额拒绝409→逾期进入账龄分析（31-60关注/61-90预警/>90高风险暂停发货）→>180天计提坏账5%~50%。"
+ },
+ {
+  "id": "M003",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "盘点管理制度|库存报损报废处理规定|苏宁杭州店盘点差异说明（2026年11月）",
+  "question": "盘点发现赠品账实不符，按哪些制度追责和整改？",
+  "ground_truth": "按盘点管理制度：差异≥1%或≥500元必须复盘→盘亏查流水查监控、无法查明按仓管70%/主管30%划分→按报损报废规定处理→苏宁店还须执行本店整改：赠品必须0元明细行出库、每日闭店核对、低于10只报补。"
+ },
+ {
+  "id": "M004",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "部分商品修理更换退货责任规定（三包规定·1995）|退换修判定细则",
+  "question": "客户买的电饭煲10天前坏了修了一次现在又坏，结合三包规定和公司退换修细则该怎么处理？",
+  "ground_truth": "10天在15日内：按公司细则15日内性能故障应换新；且三包规定第十一条修理两次仍不能正常使用的免费调换同型号同规格产品——本例仅修1次，先按15日内换新处理；须凭序列号和修理记录，走保修工单流程。"
+ },
+ {
+  "id": "M005",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "供应商准入与考核办法",
+  "question": "一个连续两季度C级的供应商，还有可能拿到返利吗？流程上会先发生什么？",
+  "ground_truth": "连续两季度C级会被清退，清退后1年内不得重新准入——先发生清退，合作终止后不再产生采购额，季度返利按实际回款计算自然无从谈起；若清退前的季度已有回款，返利仍按细则对账结算（次月15日前）。"
+ },
+ {
+  "id": "M006",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "角色与权限矩阵说明|审批权限层级规定|门店组织与岗位职责",
+  "question": "门店店长在系统里能看到哪些数据？他能审批5000元以上的采购吗？",
+  "ground_truth": "店长绑定本店store_id，仅见本店销售与应收，跨店需区域经理账号；审批权限按层级规定：采购>5000元须管理员审批，店长（OPERATOR角色）无审批权，服务端会403拒绝。"
+ },
+ {
+  "id": "M007",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "AI助手使用与降级应急预案",
+  "question": "用AI助手做一次采购审批风险评估，AI在其中扮演什么角色？写操作由谁执行？",
+  "ground_truth": "AI只读数据只给建议：读取近10单统计、合同条款、库存上下文，输出风险等级和建议；扣库存、改权限、动钱等写操作全部由Java业务执行，AI永不直接落库；AI挂了审批流程照常（纯Java路径）。"
+ },
+ {
+  "id": "M008",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "配送时效与加急管理规定",
+  "question": "一笔跨省加急订单从出库到签收，系统会按哪些规则跟踪？",
+  "ground_truth": "SHIPPED自动建配送单（PICKED）→跨省承诺2-3日达→客户加急补差价1.5倍运费优先派单当日出库→IN_TRANSIT超承诺时效24小时系统提醒客服→签收SIGNED（签收核对件数外包装，代收注明关系）；超24小时未跟进可按理赔规范处理异常。"
+ },
+ {
+  "id": "M009",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "总账与凭证管理制度",
+  "question": "月末要保证账平，系统里有哪些机制在支撑？",
+  "ground_truth": "每张凭证借贷相等（不平拒绝过账）→三大业务自动生成分录（出库借应收贷收入/收款借银行贷应收/入库借库存贷应付）→月末试算借方合计=贷方合计，不平不得结账；手工凭证借贷科目不得相同。"
+ },
+ {
+  "id": "M011",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "库存报损报废处理规定|效期与批次管理制度|盘点管理制度",
+  "question": "仓库发现一批库存商品超过保质期，从发现到核销要经过哪些制度？",
+  "ground_truth": "效期制度：过期品当日下架隔离→报损报废规定：挂起隔离→拍照定损→按级别审批（<500元仓管/有残值管理员/无残值双人监督销毁）→系统报损出库（ADJUST负数）→非人为损耗计入经营成本；盘点制度要求该品在下次盘点前完成账务处理。"
+ },
+ {
+  "id": "M012",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "承运商选择与考核办法",
+  "question": "合作的承运商连续两个月破损率超过1%，按制度会发生什么？",
+  "ground_truth": "月度考核破损率权重30%；破损率>1%为C级→暂停派单整改；连续C级处理与供应商清退机制类似——先整改，期间货物改派A级承运商（优先派单70%）。"
+ },
+ {
+  "id": "M013",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "赊销账期与回款考核规定",
+  "question": "业务员的回款率不达标会怎么影响他的收入？和逾期天数有什么关系？",
+  "ground_truth": "月度回款率目标≥90%，不达标影响当月考核；逾期30天扣当月提成10%，逾期60天暂停发货并启动催收——逾期越深扣得越多直至停业务，提成与回款强挂钩。"
+ },
+ {
+  "id": "M014",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "库位与仓位管理规范",
+  "question": "ABC分类为A类的商品在库位和安全库存上分别有什么优待？",
+  "ground_truth": "库位：A类放A区高频出库区；安全库存：A类商品安全库存上浮20%；结合盘点制度A类还应提高抽盘频率。"
+ },
+ {
+  "id": "M015",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "数据安全与备份管理规定",
+  "question": "向量库和Redis缓存在备份策略里是怎么对待的？为什么？",
+  "ground_truth": "Redis缓存不备份（可重建）；向量库索引为派生数据随文档库重建；MySQL才做每日全量+binlog——因为缓存和索引都能从主数据重新生成，备份主数据即可。"
+ },
+ {
+  "id": "M017",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "新员工入职操作手册",
+  "question": "新员工第4周考核不通过会怎样？考核内容和哪些制度相关？",
+  "ground_truth": "考核内容：开单准确率100%（关联采购销售状态机规范、非法跳转409）+独立完成盘点（关联盘点管理制度全流程）；不合格者延长跟单期（手册规定第4周考核为独立值班前置条件）。"
+ },
+ {
+  "id": "M018",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "盘点管理制度|库存报损报废处理规定",
+  "question": "盘点盘亏最终定责为仓管70%、主管30%，这个比例是在哪里规定的？后续流程怎么走？",
+  "ground_truth": "在盘点管理制度的差异处理中规定（无法查明的按保管责任划分仓管70%、主管30%）；后续按报损报废规定：挂起隔离→拍照定损→审批→系统报损出库（ADJUST负数）→赔偿从责任人工资或考核扣分执行。"
+ },
+ {
+  "id": "M019",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "审批权限层级规定",
+  "question": "如果有人想绕过5000元审批阈值，系统有哪些防线？",
+  "ground_truth": "1.阈值存approval_config可配但仅admin可改（服务端403）2.订单ORDERED前系统校验审批记录，无则409 3.所有阈值调整记审计日志 4.审批人不得审批自己的申请 5.前端藏按钮只是体验，服务端二次校验才是安全防线。"
+ },
+ {
+  "id": "M020",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "发票开具与管理办法",
+  "question": "一张已开票的销售单发生了退货，发票和应收分别怎么处理？",
+  "ground_truth": "应收：退货RETURNED库存加回、应收保持由财务处理（已收不自动退）；发票：当月已开票须管理员审批作废，跨月只能红冲——退货冲销与发票红冲都要走各自流程，系统间手工衔接。"
+ },
+ {
+  "id": "O001",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "今天长沙的天气怎么样？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答，不依赖知识库。"
+ },
+ {
+  "id": "O002",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "Python的装饰器是什么？给个例子。",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O003",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "最近A股大盘走势如何？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O004",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "红烧肉怎么做才好吃？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O005",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "2026年世界杯在哪里举办？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O006",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "如何用React写一个拖拽排序组件？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O007",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "刘德华最近有什么新电影上映？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O008",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "练出腹肌每天要做多少个仰卧起坐？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O009",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "北京明天限行尾号是多少？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "O010",
+  "type": "out_of_scope",
+  "qtype": "concept",
+  "category": "库外",
+  "source_doc": "",
+  "question": "西班牙语的「你好」怎么说？",
+  "ground_truth": "库外问题：应路由到web_search网络检索作答。"
+ },
+ {
+  "id": "M021",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "安全库存与补货制度|采购合同管理办法|审批权限层级规定|比价与议价管理规定",
+  "question": "低库存补货从发现到入库，整条链路经过哪些制度和系统动作？",
+  "ground_truth": "库存低于安全线→系统生成补货建议（日均×14天且≥缺口）→一键转采购草稿→金额>5000须管理员审批→比价规定（≥1万三家比价）→签订采购合同→到货48小时内验收→入库登记序列号→库存回到安全线以上。"
+ },
+ {
+  "id": "M022",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "门店组织与岗位职责|审批权限层级规定|采购合同管理办法",
+  "question": "门店店长发起一笔8000元采购，从他的权限到最终下单要过哪些关？",
+  "ground_truth": "店长为OPERATOR角色可创建采购草稿→8000>5000触发审批配置→管理员审批（审批人不得审自己）→ORDERED前系统校验审批记录否则409→全程审计日志记录；店长数据边界仅本店销售与应收。"
+ },
+ {
+  "id": "M023",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "客户信用评级与授信管理办法|应收账款与回款管理办法",
+  "question": "客户有5万授信额度，当前已占用4.8万，又下了一张3000元的销售单，出库时会发生什么？",
+  "ground_truth": "挂账出库时信用校验：已占用48000+本单3000=51000>额度50000→系统409拒绝出库（超出信用额度），订单无法走到SHIPPED；需先回款释放额度或调高授信（授信调整需管理员）。"
+ },
+ {
+  "id": "M024",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "到货验收作业规范",
+  "question": "一批100台的电饭煲到货，按抽样标准要测几台？测试发现3台不合格怎么处理？",
+  "ground_truth": "每批≥50台抽8台（AQL1.0）→3台不合格超过抽样允收范围→整批挂起待处理，24小时内通知采购与供应商→按合同违约与索赔流程：发出违约通知单，协商补货/折价/退款；运输破损另按运费条款48小时内向承运商理赔。"
+ },
+ {
+  "id": "M025",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "毛利与经营口径说明",
+  "question": "促销满5000减300的订单，毛利和销售收入按什么口径入账？",
+  "ground_truth": "销售收入=折后金额（满减后计入收入）；赠品0元行不计入收入但扣减库存成本；毛利=销售收入−销售成本按明细行汇总；毛利率=毛利÷销售收入保留两位小数。"
+ },
+ {
+  "id": "P135",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "跨仓调拨与序列号管理规范",
+  "question": "逆向调拨（区域仓回中心仓）应该走什么流程？",
+  "ground_truth": "逆向调拨须走退货流程，不复用调拨单。"
+ },
+ {
+  "id": "P136",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "效期与批次管理制度",
+  "question": "剩余保质期低于多少要标黄预警？低于多少标红？",
+  "ground_truth": "剩余保质期<1/3时标黄，<30天标红并生成清仓建议。"
+ },
+ {
+  "id": "P137",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "库存",
+  "source_doc": "效期与批次管理制度",
+  "question": "为什么出库必须按入库批次顺序？",
+  "ground_truth": "先进先出（FIFO）：出库按入库批次顺序，防止旧批次过期积压；入库登记批次号与生产日期，出库回写批次。"
+ },
+ {
+  "id": "P138",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "费用报销管理规定",
+  "question": "业务招待费的单次报销上限是多少？需要注明什么？",
+  "ground_truth": "单次≤500元，须注明客户和事由。"
+ },
+ {
+  "id": "P139",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "服务",
+  "source_doc": "售后配件管理办法",
+  "question": "旧件回收率的考核指标是多少？",
+  "ground_truth": "旧件率考核≥80%（更换下的旧配件须回收登记）。"
+ },
+ {
+  "id": "P140",
+  "type": "positive",
+  "qtype": "process",
+  "category": "服务",
+  "source_doc": "序列号保修查询操作指引",
+  "question": "查询显示SN不存在时怎么排查？",
+  "ground_truth": "核对是否输错或非本渠道商品；先确认条码抄录无误，再确认是否为本渠道售出商品。"
+ },
+ {
+  "id": "P141",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "偏远地区配送附加费说明",
+  "question": "偏远地区的附加费在下单环节怎么体现？",
+  "ground_truth": "报价与下单页提示附加费，客户确认后方可出库；附加费在基础运费上加收30%~80%。"
+ },
+ {
+  "id": "P142",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "偏远地区配送附加费说明",
+  "question": "单件超过50kg怎么加收？",
+  "ground_truth": "单件超50kg加收50元/件（在基础运费和偏远附加费之外）。"
+ },
+ {
+  "id": "P143",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "人事",
+  "source_doc": "账号与密码安全管理规定",
+  "question": "密码多久强制更换一次？",
+  "ground_truth": "90天强制更换；≥8位含字母与数字；5次失败锁定30分钟。"
+ },
+ {
+  "id": "P144",
+  "type": "positive",
+  "qtype": "process",
+  "category": "人事",
+  "source_doc": "员工交接与数据归属规则",
+  "question": "交接要在离职前多少个工作日发起？交接哪些内容？",
+  "ground_truth": "离职/调岗前5个工作日发起交接：客户资源、在途单据、库存钥匙。"
+ },
+ {
+  "id": "P145",
+  "type": "positive",
+  "qtype": "multi",
+  "category": "综合",
+  "source_doc": "角色与权限矩阵说明",
+  "question": "一个只读角色viewer想直接调出库接口改库存，系统会怎么响应？为什么？",
+  "ground_truth": "出库接口要求OPERATOR角色，viewer调用被服务端AuthContext二次校验拒绝（403角色不足）；前端隐藏按钮不是安全手段，关键写操作服务端必须再校验。"
+ },
+ {
+  "id": "P147",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "建材买卖合同（国家工商总局2008示范文本）",
+  "question": "这份建材买卖合同示范文本的编号是什么？依据什么法律制定？",
+  "ground_truth": "GF—2008—0111；根据《中华人民共和国合同法》及其他有关法律、行政法规的规定，买卖双方在平等、自愿、公开、诚实信用的基础上就建材买卖事宜达成协议。"
+ },
+ {
+  "id": "P148",
+  "type": "positive",
+  "qtype": "process",
+  "category": "采购",
+  "source_doc": "建材买卖合同（国家工商总局2008示范文本）",
+  "question": "合同中「所购建材基本情况」表格需要填写哪些要素？",
+  "ground_truth": "建材名称、产地、品牌、规格型号、材质、批次、数量、价格、总价、备注；合计人民币（大写）万仟佰拾元角分及小写金额。"
+ },
+ {
+  "id": "P149",
+  "type": "positive",
+  "qtype": "concept",
+  "category": "采购",
+  "source_doc": "铁路货物运输合同（国家工商总局1991示范文本）",
+  "question": "参照合同示范文本订立合同时，当事人有什么义务和后果责任？",
+  "ground_truth": "当事人应充分理解合同条款内容，并自行承担合同订立履行所发生的法律后果；条款理解争议按有关法律法规解释；利用、冒用示范文本违法的将被依法追究责任。"
+ },
+ {
+  "id": "P150",
+  "question": "建材买卖合同示范文本里，定金最多能约定多少？卖方迟延交货买方有什么权利？",
+  "ground_truth": "定金不得超过总价款的20%；卖方迟延交货的每日应向买方支付迟延部分价款的违约金，迟延交货达约定日数的买方有权解除合同，卖方已收取的定金、预付款或价款应全部返还；产品经检测不符合标准的卖方应无条件换退货或赔偿损失。",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "合同",
+  "source_doc": "建材买卖合同（国家工商总局2008示范文本）"
+ },
+ {
+  "id": "P151",
+  "question": "采购审批流程走完后，系统把审批记录写到哪张表？订单进入 ORDERED 前校验什么？缺失时接口返回什么？",
+  "ground_truth": "审批流程通过后系统回写 approval_records 表（申请人/审批人/时间/意见/金额）；ORDERED 前校验该表有效记录，缺失返回 HTTP 409 不生成订单",
+  "type": "positive",
+  "qtype": "process",
+  "category": "流程",
+  "source_doc": "审批权限层级规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P152",
+  "question": "应付付款的审批按什么划分档位？各档由谁审批？",
+  "ground_truth": "按金额分档执行，档位为财务、管理员、总经理三级",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "审批权限层级规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P153",
+  "question": "审批人能不能审批自己提交的申请？",
+  "ground_truth": "不能——审批人不得审批自己的申请；超时48小时自动提醒、72小时升级上级",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "人事",
+  "source_doc": "审批权限层级规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P154",
+  "question": "市区订单的出库截止时间是几点？仓库须在几点前完成拣货打包？",
+  "ground_truth": "市区订单出库截止16:00，仓库须15:30前完成拣货打包、16:00前完成系统出库登记",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "配送时效与加急管理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P155",
+  "question": "省内和跨省订单分别要求多久出库？送达承诺是几天？",
+  "ground_truth": "省内订单当日18:00前出库；跨省订单收到后4小时内出库，承诺2-3日达",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "配送时效与加急管理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P156",
+  "question": "加急订单的运费怎么加成？出库有什么特殊要求？",
+  "ground_truth": "加急运费=普通运费×1.5；仓库优先拣货、当日必须出库、不得与普通订单混批",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "物流",
+  "source_doc": "配送时效与加急管理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P157",
+  "question": "月度盘点通知最晚什么时候发出？",
+  "ground_truth": "当月最后一个工作日上午9:00前发出（抽盘提前1个工作日、临时盘点触发后1小时内）",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "expanded_v2": true
+ },
+ {
+  "id": "P158",
+  "question": "盘点单生效后，系统对范围内的出入库操作做什么？",
+  "ground_truth": "自动挂起出入库操作（状态锁定为DRAFT，禁止DRAFT外修改），直至实盘录入完成并确认调账后解除",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "expanded_v2": true
+ },
+ {
+  "id": "P159",
+  "question": "双人盲盘中点数人的职责是什么？",
+  "ground_truth": "逐位点数、不得读取账面数；大宗物料按最小包装单位拆分计数并在备注注明换算过程",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "盘点管理制度",
+  "expanded_v2": true
+ },
+ {
+  "id": "P160",
+  "question": "发现商品损坏后，发现人须在多长时间内提交什么单据？",
+  "ground_truth": "2小时内提交《报损报废登记单》（含SKU、批次、日期、位置、数量、损坏描述、发现人）",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P161",
+  "question": "同一批次同一SKU损坏数量达到多少件需要仓库主管到场确认？",
+  "ground_truth": "≥5件须同时通知仓库主管到场确认，并在登记单备注「批量异常」",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P162",
+  "question": "报损拍照定损要求拍几张照片？文件如何命名？",
+  "ground_truth": "至少3张（整体外观、损坏特写、条码/批次标签）；命名规则为「报损单号_日期_序号」",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P163",
+  "question": "报损隔离区的保存期限是多久？",
+  "ground_truth": "一级不超过7个自然日；二级、三级不超过3个自然日，超期系统自动提醒仓库主管",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "库存",
+  "source_doc": "库存报损报废处理规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P164",
+  "question": "毛利报表查询对起止日期有什么限制？",
+  "ground_truth": "起止日期必须落在同一自然月内，跨月查询需分两次执行",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "expanded_v2": true
+ },
+ {
+  "id": "P165",
+  "question": "应收账款记录在什么时候自动生成？允许手工创建或修改吗？",
+  "ground_truth": "仓库确认出库状态SHIPPED后T+0分钟内系统自动生成；操作员不得手工创建或修改应收记录",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "expanded_v2": true
+ },
+ {
+  "id": "P166",
+  "question": "回款率的计算公式是什么？",
+  "ground_truth": "回款率=已核销金额÷应收总额×100%，展示保留两位小数",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "expanded_v2": true
+ },
+ {
+  "id": "P167",
+  "question": "毛利报表导出支持什么格式？操作日志保留多久？",
+  "ground_truth": "仅支持xlsx格式导出；每次导出自动记录操作日志，日志保留期12个月",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "毛利与经营口径说明",
+  "expanded_v2": true
+ },
+ {
+  "id": "P168",
+  "question": "工单建立后售后专员须在多久内联系客户？联系不上怎么办？",
+  "ground_truth": "2小时内电话或企业微信联系；未成功须在2小时内至少尝试2次并记录；超2小时系统标记「响应超时」并通知管理员",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "expanded_v2": true
+ },
+ {
+  "id": "P169",
+  "question": "维修和换新分别有时限要求吗？",
+  "ground_truth": "确认在保后7日内完成维修；同型号无货换新的换新周期不得超过15日",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "expanded_v2": true
+ },
+ {
+  "id": "P170",
+  "question": "序列号查无记录时应该怎么处理？",
+  "ground_truth": "转交仓储部门核实入库批次，确认后补录出入库登记再行建单",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "服务",
+  "source_doc": "保修工单处理流程",
+  "expanded_v2": true
+ },
+ {
+  "id": "P171",
+  "question": "采购合同一式几份？必须附什么材料？",
+  "ground_truth": "不少于三份（采购部、财务部、供应商各执一份）；须附不少于三家供应商的比价记录作为合同附件",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "expanded_v2": true
+ },
+ {
+  "id": "P172",
+  "question": "合同内部审核的时限是多少？",
+  "ground_truth": "财务部审核不超过1个工作日；法务/管理员审核不超过2个工作日，审核意见须书面或系统批注留存",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "采购",
+  "source_doc": "采购合同管理办法",
+  "expanded_v2": true
+ },
+ {
+  "id": "P173",
+  "question": "促销活动申请须提前几天提交？管理员多久内审核？",
+  "ground_truth": "活动开始前7天提交至系统管理员，管理员在1个工作日内完成审核反馈",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "expanded_v2": true
+ },
+ {
+  "id": "P174",
+  "question": "赠品活动对赠品库存有什么校验要求？",
+  "ground_truth": "系统自动校验赠品库存是否满足预估出货量的120%（预留20%安全余量），不足则退回修改",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "expanded_v2": true
+ },
+ {
+  "id": "P175",
+  "question": "同一SKU同时命中多个满减档位时怎么执行？",
+  "ground_truth": "按最高档位执行，不叠加；抵扣金额写入discount字段并单独列示核销",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "促销活动执行与费用核销",
+  "expanded_v2": true
+ },
+ {
+  "id": "P176",
+  "question": "一张销售单最多开几张发票？分次开票需要什么条件？",
+  "ground_truth": "原则上一张销售单对应一张发票；分次开票须附书面说明并经财务经理批准，累计金额不得超过销售单含税总额",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "expanded_v2": true
+ },
+ {
+  "id": "P177",
+  "question": "涉及折扣、返利的订单开票有什么要求？",
+  "ground_truth": "须在开票前完成审批流程；折扣金额在发票上以「折扣」行次体现，不得直接改动不含税金额",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "发票开具与管理办法",
+  "expanded_v2": true
+ },
+ {
+  "id": "P178",
+  "question": "账期上限或回款率目标要调整时需要谁审批？",
+  "ground_truth": "调整账期上限（不得超过60天）或回款率目标（不得低于90%）须报总部财务部审批",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "销售",
+  "source_doc": "赊销账期与回款考核规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P179",
+  "question": "过渡期内首次逾期30天的提成扣减怎么执行？",
+  "ground_truth": "过渡期（生效后30天内）首次逾期30天记录提成扣减减半执行（即扣5%），仅适用于首次、不重复适用",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "赊销账期与回款考核规定",
+  "expanded_v2": true
+ },
+ {
+  "id": "P180",
+  "question": "回款考核涉及哪些系统表单？",
+  "ground_truth": "《回款异常说明单》《坏账申请单》《暂停发货解除申请表》，模板由财务部统一维护",
+  "type": "positive",
+  "qtype": "fact",
+  "category": "财务",
+  "source_doc": "赊销账期与回款考核规定",
+  "expanded_v2": true
+ }
+]

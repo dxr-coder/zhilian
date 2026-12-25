@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 总账：凭证分录 · 试算平衡 · D3 期间锁 -->
+<mapper namespace="com.jxc.mapper.GlMapper">
+
+    <insert id="insertEntry">
+        INSERT INTO gl_entry(voucher_no, entry_date, account_code, debit, credit,
+        ref_type, ref_id, remark, created_by)
+        VALUES (#{voucherNo}, #{entryDate}, #{code}, #{debit}, #{credit},
+        #{refType}, #{refId}, #{remark}, #{createdBy})
+    </insert>
+
+    <select id="selectTrialBalance" resultType="java.util.HashMap">
+        SELECT a.code, a.name, a.type,
+        COALESCE(SUM(e.debit),0) AS total_dr,
+        COALESCE(SUM(e.credit),0) AS total_cr,
+        COALESCE(SUM(e.debit),0)-COALESCE(SUM(e.credit),0) AS balance
+        FROM gl_account a LEFT JOIN gl_entry e ON e.account_code=a.code
+        GROUP BY a.code, a.name, a.type ORDER BY a.code
+    </select>
+
+    <select id="selectRecentEntries" resultType="java.util.HashMap">
+        SELECT voucher_no, entry_date, account_code, debit, credit, remark
+        FROM gl_entry ORDER BY id DESC LIMIT #{limit}
+    </select>
+
+    <select id="selectPeriodLock" resultType="java.util.HashMap">
+        SELECT locked FROM gl_period_lock WHERE period=#{period}
+    </select>
+
+    <select id="selectPeriodState" resultType="java.util.HashMap">
+        SELECT period, locked, locked_by, locked_at, unlocked_by, unlocked_at
+        FROM gl_period_lock WHERE period=#{period}
+    </select>
+
+    <insert id="lockPeriod">
+        INSERT INTO gl_period_lock(period, locked, locked_by, locked_at) VALUES (#{period},1,#{user},NOW())
+        ON DUPLICATE KEY UPDATE locked=1, locked_by=#{user}, locked_at=NOW()
+    </insert>
+
+    <update id="unlockPeriod">
+        UPDATE gl_period_lock SET locked=0, unlocked_by=#{user}, unlocked_at=NOW()
+        WHERE period=#{period}
+    </update>
+</mapper>

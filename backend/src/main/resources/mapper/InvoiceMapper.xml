@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 销售发票：开票（价税分离）· 作废 -->
+<mapper namespace="com.jxc.mapper.InvoiceMapper">
+
+    <select id="selectSaleByNo" resultType="java.util.HashMap">
+        SELECT order_no, customer, status, total_amt FROM sale_order WHERE order_no=#{saleOrderNo}
+    </select>
+
+    <select id="countIssued" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM sales_invoice
+        WHERE sale_order_no=#{saleOrderNo} AND status&lt;&gt;'VOID'
+    </select>
+
+    <insert id="insertInvoice">
+        INSERT INTO sales_invoice(invoice_no, sale_order_no, customer, amount, tax_rate,
+        tax_amount, total_amt, status, issued_by)
+        VALUES (#{invoiceNo}, #{saleOrderNo}, #{customer}, #{amount}, #{taxRate},
+        #{taxAmount}, #{totalAmt}, 'ISSUED', #{issuedBy})
+    </insert>
+
+    <update id="voidInvoice">
+        UPDATE sales_invoice SET status='VOID', updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update>
+
+    <select id="selectList" resultType="java.util.HashMap">
+        SELECT invoice_no, sale_order_no, customer, total_amt, tax_amount, status, created_at
+        FROM sales_invoice ORDER BY id DESC LIMIT 50
+    </select>
+
+    <select id="selectByNo" resultType="java.util.HashMap">
+        SELECT * FROM sales_invoice WHERE invoice_no=#{invoiceNo}
+    </select>
+</mapper>
