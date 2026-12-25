@@ -3,7 +3,7 @@
 # 规则：不新建 venv；新增包先请示。下列为 import 实际用到的包（版本以 env 为准）。
 
 # —— HTTP ——
-fastapi>=0.110
+fastapi>=0.168.4
 uvicorn>=0.29
 pydantic>=2.6
 httpx>=0.27
